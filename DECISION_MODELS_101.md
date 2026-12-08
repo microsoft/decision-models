@@ -2,7 +2,7 @@
 
 ## What is a decision model?
 
-A decision model makes a focused judgment about an input and returns a structured, numeric answer instead of generated text. You give it a **state** (the thing to judge: text, JSON, or an image) and one or more **questions**. It returns an answer and probabilities for each question.
+A decision model makes a focused judgment about an input and returns a structured, numeric answer instead of generated text. You give it a **state** (the thing to judge: text, JSON, or an image) and one or more **questions**. It returns an answer and probabilities for each question. Microsoft-Decision-1.1 supports text, JSON, and image input, including photos and screenshots.
 
 Use decision models for classification, routing, ranking, grading, and yes/no gates. Examples include triaging support tickets, prioritizing incidents, filtering content, evaluating model output, and choosing which model, tool, or agent should handle a request.
 
@@ -66,26 +66,53 @@ This means you can:
 
 Clear option descriptions improve results, especially for borderline cases.
 
+### 4. Make fast, cost-effective decisions at scale
+
+Decision models are specialized for making decisions rather than generating prose. Microsoft reports that Decision-1.1 is more than twice as fast as its first decision model at the same cost. In Microsoft's Copilot routing use case, it reports 2.2x faster decisions at 4.4x lower cost than a large language model. Actual latency and cost depend on the workload and provider, so benchmark your own application.
+
+For Microsoft Foundry, the GA announcement lists input prices of $0.042 per million tokens for Global Standard, $0.046 for US Data Zone, and $0.05 for EU and APAC Data Zone; output tokens are free. Check [current provider pricing](https://azure.microsoft.com/pricing/details/ai-foundry-models/microsoft/) before estimating costs.
+
+### 5. Use confidence to decide when to act or escalate
+
+The model provides probabilities for its choices, and is designed to report confidence and recognize uncertainty. Use thresholds that reflect the cost of mistakes: automate high-confidence decisions and send uncertain cases to a person or another model. For forced-choice questions, include an option such as `cannot tell` when the model should be able to abstain.
+
 ## How decision models compare
 
 | | Code / rules logic | Traditional ML classifiers | Language models | Decision models |
 | --- | --- | --- | --- | --- |
 | **Output** | Whatever the code returns | Fixed label set and scores | Free-form generated text | Typed answer from options you provide, with probabilities |
 | **Handles nuance and unstructured input** | ❌ Brittle; misses phrasing it wasn't written for | ⚠️ Within the domain it was trained on | ✅ Yes | ✅ Yes |
-| **Hallucination risk** | ✅ None | ✅ None; predicts only known labels | ❌ Can invent answers, labels, or formats | ✅ Can't answer outside your options |
+| **Hallucination risk** | ✅ None | ✅ Predicts from known labels | ❌ Can invent answers, labels, or formats | ✅ Output is constrained to your options, though the choice can still be wrong |
 | **Changing labels** | ⚠️ Rewrite and redeploy code | ❌ Collect data, retrain, and redeploy | ✅ Edit the prompt | ✅ Edit `criteria` in the request |
 | **Training data needed** | None | ❌ Labeled dataset per task | None | None; use labeled examples for validation |
 | **Multiple decisions at once** | ⚠️ Separate logic for each | ❌ Usually one model per task | ⚠️ Possible, but output must be parsed and checked | ✅ Many named questions in one request |
-| **Confidence scores** | ❌ Not available | ✅ Yes | ⚠️ Not built in; self-reported confidence isn't reliable | ✅ Probability for every option or level |
+| **Confidence scores** | ❌ Not built in | ✅ Often available | ⚠️ Not consistently calibrated by default | ✅ Probability for every option or level |
+| **Latency** | ✅ Very low for simple checks | ✅ Usually low after training | ⚠️ Can be higher for generative responses | ✅ Designed for fast decision-making; benchmark your workload |
+| **Cost** | ✅ Low at runtime | ⚠️ Training and hosting costs | ⚠️ Can be higher for decision-only tasks | ✅ Designed to be cost-effective for decisions; check provider pricing |
 | **Output parsing** | ✅ Not needed | ✅ Not needed | ❌ Needs parsing, validation, and retries | ✅ Not needed; consistent response shape |
 | **Explains its reasoning** | ✅ Logic is fully inspectable | ⚠️ Limited | ✅ Can write a rationale | ❌ Returns decisions, not rationale |
 | **Best for** | Exact, well-defined conditions | Stable, high-volume tasks with lots of labeled data | Generating, summarizing, and open-ended reasoning | Classification, routing, scoring, ranking, and gates |
 
 These approaches work well together. For example, use rules for exact checks, a decision model to route or gate requests, and a language model only when you need generated text.
 
+## Tips, limitations, and responsible use
+
+- **Evaluate on representative examples.** Test against labeled examples from your own workload before relying on decisions in production.
+- **Write clear, neutral questions and options.** Include meaningful descriptions for choices. Wording and option order can affect results, so test variations and consider randomizing option order.
+- **Set thresholds around the cost of mistakes.** Decide when to act, ask for another evaluation, or escalate to a person. Add a `cannot tell` option where appropriate.
+- **Treat scores as decision signals, not certainty.** Probabilities and scores can be imperfect; validate them for your use case.
+- **Account for bias and safety misses.** The model can reflect bias, miss subtle harmful content, or flag benign content. Avoid unnecessary sensitive attributes and monitor outcomes.
+- **Keep human review for consequential decisions about people.** Don't use the model as the sole decision-maker for areas such as credit, employment, housing, healthcare, or legal matters.
+- **Be transparent.** Tell affected users when AI contributes to a decision.
+
+## Examples in practice
+
+Microsoft reports using Decision-1.1 in Copilot to route requests, and making it available as a judge in Foundry Evaluations. The GA announcement also reports use by more than 4,000 customers across tasks such as support triage, model routing, and classification. These are examples of applications, not a substitute for evaluating performance on your own data.
+
 ## Learn more
 
 - [Deploy and use Microsoft-Decision-1.1 in Microsoft Foundry](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision)
+- [Microsoft-Decision-1.1 general availability announcement](https://aka.ms/decision-model-ga)
 - [Links](./LINKS.md)
 - [Demos](./DEMOS.md)
 
