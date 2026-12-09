@@ -54,6 +54,8 @@ A decision model chooses only from the options you provide. It doesn't write fre
 
 The model can still choose the wrong option, so validate it on labeled examples. Each option has a probability, which you can use to set confidence thresholds. If the top probability is low, send the item to a person or another model.
 
+You also might offer an "I don't know" option in your set so the model has a graceful choice when it doesn't have enough data.  
+
 ### 3. Change labels dynamically, with no retraining
 
 Labels are defined in each request, not built into the model. To add a category, rename an option, or change a scale, update `criteria` in your request. You don't need to collect new training data, retrain, or redeploy.
@@ -68,7 +70,7 @@ Clear option descriptions improve results, especially for borderline cases.
 
 ### 4. Make fast, cost-effective decisions at scale
 
-Decision models are specialized for making decisions rather than generating prose. Microsoft reports that Decision-1.1 is more than twice as fast as its first decision model at the same cost. In Microsoft's Copilot routing use case, it reports 2.2x faster decisions at 4.4x lower cost than a large language model. Actual latency and cost depend on the workload and provider, so benchmark your own application.
+Decision models are specialized for making decisions rather than generating prose. On the [Artificial Analysis Decision Index v2.1](https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index), which scores model quality, calibration, and latency, Microsoft-Decision-1.1 scores 68, up six points from our first model and ahead of Jev 1.14, Google’s Gemini Decision 1, and OpenAI’s GPT-6 Luna Decisions. Microsoft-Decision-1.1 shines on latency and cost, with 123 ms time per task and $140 cost per 1M tasks, versus OpenAI's GPT-6 Luna Decisions (206 ms time per task and $339 cost per 1M tasks) and Gemini Decision 1 (211 ms time per task and $345 cost per 1M tasks) ([ref](https://aka.ms/decision-model-ga)).  Actual latency and cost depend on the workload and provider, so benchmark your own application.
 
 For Microsoft Foundry, the GA announcement lists input prices of $0.042 per million tokens for Global Standard, $0.046 for US Data Zone, and $0.05 for EU and APAC Data Zone; output tokens are free. Check [current provider pricing](https://azure.microsoft.com/pricing/details/ai-foundry-models/microsoft/) before estimating costs.
 
