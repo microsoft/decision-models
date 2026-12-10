@@ -1,9 +1,10 @@
 // @vitest-environment node
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, it } from "vitest";
 import manifest from "../../../../playgrounds/query-router/playground.json";
 import { demos, sourceUrl } from "./demos";
+import { skills } from "./skills";
 
 it("registers an implemented playground with resolvable public source and test paths", () => {
   expect(demos[0].href).toBe("/demos/query-router");
@@ -22,4 +23,16 @@ it("registers every migrated playground with a source guide and working entry po
     }
     expect(sourceUrl(demo.id)).toContain(`/tree/main/${demo.source}`);
   }
+});
+
+it("links each catalog skill to a complete skill folder with matching metadata", () => {
+  expect(new Set(skills.map(skill => skill.id)).size).toBe(skills.length);
+  for (const skill of skills) {
+    expect(skill.id).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    const path = resolve(process.cwd(), "../..", `.github/skills/${skill.id}/SKILL.md`);
+    const content = readFileSync(path, "utf8");
+    expect(content).toMatch(new RegExp(`^---\\r?\\nname: ${skill.id}\\r?\\n`));
+    expect(content).toMatch(/\r?\ndescription: /);
+  }
+  expect(existsSync(resolve(process.cwd(), "../../docs/adding-a-skill.md"))).toBe(true);
 });

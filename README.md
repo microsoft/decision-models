@@ -34,7 +34,7 @@ make doctor
 make dev
 ```
 
-Open **http://127.0.0.1:3005** to browse **Community Playgrounds**. Each card
+Open **http://127.0.0.1:3005** to browse **Community Resources**. Each playground card
 links to the interactive workspace and its source code:
 
 - [Query router](playgrounds/query-router/README.md)
@@ -75,9 +75,21 @@ checkout's servers. Restart after changing configuration.
 - Do not expose these unauthenticated local services over a network or tunnel.
 
 Read [architecture](docs/architecture.md), [contribution instructions](CONTRIBUTING.md),
-and [agent guidance](AGENTS.md). Published agent skills:
-[Add playground](.github/skills/add-playground/SKILL.md) and
-[Hillclimb MD1](.github/skills/hillclimb-md1/SKILL.md).
+and [agent guidance](AGENTS.md).
+
+## Agent skills
+
+The Community Resources site also includes reusable workflows for coding agents:
+
+- [Hillclimb MD1](.github/skills/hillclimb-md1/SKILL.md): improve decision-model
+  questions and policy against expected application outcomes.
+- [Add playground](.github/skills/add-playground/SKILL.md): build with the shared
+  application layout, visual style, and Foundry adapter.
+
+Read a skill before using it, then copy its complete folder into your agent's
+supported skills directory. Browsing and copying skills does not require Azure
+credentials; live model calls do. See [using and contributing skills](docs/adding-a-skill.md)
+to publish your own workflow in the collection.
 
 ## What is a decision model?
 

@@ -4,8 +4,8 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Community Playgrounds · Microsoft Decision Models", template: "%s · Microsoft Decision Models" },
-  description: "Run Microsoft Decision Model playgrounds locally with your own Foundry deployment.",
+  title: { default: "Community Resources · Microsoft Decision Models", template: "%s · Microsoft Decision Models" },
+  description: "Explore open-source playgrounds and agent skills for Microsoft Decision Models.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

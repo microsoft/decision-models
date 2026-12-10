@@ -61,3 +61,12 @@ Check both themes and narrow/wide layouts for UI changes.
 
 Update the playground guide and configuration example for changed requirements.
 Never overwrite unrelated work. Do not push, publish, or deploy unless requested.
+
+## Adding or changing a skill
+
+Read [Adding a skill](docs/adding-a-skill.md). Keep each workflow in
+`.github/skills/<name>/SKILL.md`, with its complete supporting files and matching
+frontmatter name. Register a concise card in `apps/web/src/lib/skills.ts` so it
+appears in Community Resources. Skills must be portable, explicit about required
+tools and billable calls, and free of private configuration or data. Validate the
+instructions on a representative task and run the site's catalog checks.

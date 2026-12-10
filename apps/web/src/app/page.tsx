@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Code2, Github, GitPullRequest, Terminal } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Code2, Github, GitPullRequest, Terminal } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { demos, publicRepository, sourceUrl } from "@/lib/demos";
+import { skills } from "@/lib/skills";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
           <span>Microsoft <strong>Decision Models</strong></span>
         </Link>
         <nav aria-label="Community navigation">
+          <a className="catalog-text-link" href="#skills">Skills</a>
           <a className="catalog-github" href={publicRepository}><Github size={16} aria-hidden="true" /> GitHub</a>
           <span className="catalog-nav-divider" aria-hidden="true" />
           <ThemeToggle />
@@ -30,24 +32,24 @@ export default function Home() {
             <span className="catalog-hero-node catalog-hero-merge"><GitPullRequest size={24} strokeWidth={1.5} /></span>
             <span className="catalog-hero-node catalog-hero-terminal"><Terminal size={24} strokeWidth={1.5} /></span>
             <span className="catalog-hero-node catalog-hero-github"><Github size={27} strokeWidth={1.5} /></span>
-            <span className="catalog-hero-commit catalog-hero-commit-left"><i /> community / playgrounds</span>
+            <span className="catalog-hero-commit catalog-hero-commit-left"><i /> community / resources</span>
             <span className="catalog-hero-commit catalog-hero-commit-right"><i /> pull request merged</span>
           </div>
           <div className="catalog-hero-content">
           <p className="catalog-eyebrow"><span aria-hidden="true" /> Microsoft Open Source</p>
-          <h1 id="catalog-title">Community<br /><span className="catalog-title-accent">Playgrounds.</span></h1>
-          <p className="catalog-intro">Open-source examples for Microsoft-Decision-1.
-            Run and extend interactive playgrounds using your Microsoft Foundry deployment.</p>
+          <h1 id="catalog-title">Community<br /><span className="catalog-title-accent">Resources.</span></h1>
+          <p className="catalog-intro">Open-source playgrounds and agent skills for Microsoft Decision Models.
+            Explore examples, improve decision workflows, and contribute your own.</p>
           <div className="catalog-hero-actions">
             <a className="catalog-primary" href="#setup"><Terminal size={15} aria-hidden="true" /> Get started locally <ArrowRight size={15} aria-hidden="true" /></a>
-            <a className="catalog-text-link" href={`${publicRepository}/blob/main/CONTRIBUTING.md`}>Contribute a playground <ArrowUpRight size={15} aria-hidden="true" /></a>
+            <a className="catalog-text-link" href={`${publicRepository}/blob/main/CONTRIBUTING.md`}>Contribute a resource <ArrowUpRight size={15} aria-hidden="true" /></a>
           </div>
           </div>
         </section>
 
-        <section className="catalog-collection" aria-labelledby="collection-title">
+        <section className="catalog-collection" id="playgrounds" aria-labelledby="collection-title">
           <div className="catalog-collection-heading">
-            <div><h2 id="collection-title">Explore the collection</h2><span className="catalog-count">{demos.length} playgrounds</span></div>
+            <div><h2 id="collection-title">Playgrounds</h2><span className="catalog-count">{demos.length} playgrounds</span></div>
             <span className="catalog-collection-note"><Code2 size={14} aria-hidden="true" /> Source code included</span>
           </div>
           <div className="catalog-grid">
@@ -84,6 +86,29 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="catalog-skills" id="skills" aria-labelledby="skills-title">
+          <div className="catalog-collection-heading">
+            <div><h2 id="skills-title">Agent skills</h2><span className="catalog-count">{skills.length} skills</span></div>
+            <a className="catalog-text-link" href={`${publicRepository}/blob/main/docs/adding-a-skill.md`}>Contribute a skill <ArrowUpRight size={14} aria-hidden="true" /></a>
+          </div>
+          <p className="catalog-section-intro">Reusable instructions for coding agents. Read a skill, then copy its complete folder into your agent&apos;s supported skills directory.</p>
+          <div className="catalog-skills-grid">
+            {skills.map(skill => (
+              <article className="catalog-card" key={skill.id} aria-labelledby={`skill-${skill.id}`}>
+                <div className="catalog-card-body">
+                  <div className="catalog-skill-heading" aria-hidden="true"><BookOpen size={24} strokeWidth={1.5} /><span>AGENT WORKFLOW</span></div>
+                  <div className="catalog-card-heading"><h3 id={`skill-${skill.id}`}>{skill.title}</h3></div>
+                  <p>{skill.description}</p>
+                </div>
+                <div className="catalog-card-actions">
+                  <a className="catalog-open" href={`${publicRepository}/blob/main/.github/skills/${skill.id}/SKILL.md`} aria-label={`Read ${skill.title} skill`}>Read skill <ArrowUpRight size={15} aria-hidden="true" /></a>
+                  <a className="catalog-source" href={`${publicRepository}/blob/main/docs/adding-a-skill.md#use-a-skill`} aria-label={`Use ${skill.title} with an agent`}>Use with an agent <ArrowUpRight size={14} aria-hidden="true" /></a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <div className="catalog-guides">
           <section className="catalog-setup" id="setup" aria-labelledby="setup-title">
             <span className="catalog-guide-icon"><Terminal size={20} aria-hidden="true" /></span>
@@ -98,11 +123,11 @@ export default function Home() {
           <section className="catalog-contribute" aria-labelledby="contribute-title">
             <span className="catalog-guide-icon"><GitPullRequest size={20} aria-hidden="true" /></span>
             <span className="catalog-eyebrow">CONTRIBUTIONS</span>
-            <h2 id="contribute-title">Add a playground</h2>
-            <p>Use the shared components and agent instructions to develop a playground.
-              See the contribution guide for project structure and validation requirements.</p>
-            <a className="catalog-text-link" href={`${publicRepository}/blob/main/CONTRIBUTING.md`}>Build with an agent <ArrowUpRight size={15} aria-hidden="true" /></a>
-            <a className="catalog-skill-link" href={`${publicRepository}/tree/main/.github/skills/hillclimb-md1`}>Refine your decisions with Hillclimb MD1 <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <h2 id="contribute-title">Share what you build</h2>
+            <p>Contribute an interactive playground or a reusable agent skill.
+              Follow the shared layout and contribution guides to make your work easy to use and maintain.</p>
+            <a className="catalog-text-link" href={`${publicRepository}/blob/main/docs/adding-a-playground.md`}>Add a playground <ArrowUpRight size={15} aria-hidden="true" /></a>
+            <a className="catalog-skill-link" href={`${publicRepository}/blob/main/docs/adding-a-skill.md`}>Add an agent skill <ArrowUpRight size={14} aria-hidden="true" /></a>
           </section>
         </div>
       </main>

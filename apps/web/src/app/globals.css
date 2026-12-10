@@ -102,6 +102,11 @@ svg { flex-shrink: 0; }
 .catalog-count { border: 1px solid var(--border); border-radius: 5px; padding: 3px 7px; color: var(--muted); background: var(--surface); font: 9px var(--font-geist-mono), monospace; }
 .catalog-collection-note { display: inline-flex; align-items: center; gap: 7px; color: var(--subtle); font-size: 11px; }
 .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.catalog-skills { margin-top: 48px; scroll-margin-top: 24px; }
+.catalog-section-intro { max-width: 650px; margin: 0 0 24px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.catalog-skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.catalog-skill-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; color: var(--muted); }
+.catalog-skill-heading span { font: 9px var(--font-geist-mono), monospace; letter-spacing: 1px; }
 .catalog-card { --card-accent: #6289c9; min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: 0 2px 3px #00000002; transition: transform .2s, box-shadow .2s, border-color .2s; }
 .catalog-card[data-playground="ticket-router"], .catalog-card[data-playground="computer-use"] { --card-accent: #a38bc5; }
 .catalog-card[data-playground="firewall"], .catalog-card[data-playground="product-onboarding"] { --card-accent: #c19a55; }
@@ -175,7 +180,7 @@ svg { flex-shrink: 0; }
   .catalog-intro { font-size: 14px; }
   .catalog-hero-actions { gap: 20px; }
   .catalog-collection-note { font-size: 10px; }
-  .catalog-grid, .catalog-guides { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .catalog-grid, .catalog-skills-grid, .catalog-guides { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .catalog-art-flow { padding-block: 12px; }
   .catalog-guides { margin-top: 36px; }
   .catalog-setup, .catalog-contribute { padding: 24px; }
