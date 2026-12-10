@@ -1,0 +1,434 @@
+{
+  "version": "nutrition5k-macro-v1",
+  "source": {
+    "name": "Nutrition5k",
+    "url": "https://github.com/google-research-datasets/Nutrition5k",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Thames et al., Nutrition5k, CVPR 2021, Google Research.",
+    "description": "Real Google cafeteria plates, weighed ingredient quantities, and database-derived nutrition; not laboratory assays or branded restaurant items.",
+    "metadata_sha256": {
+      "dish_metadata_cafe1.csv": "881df31f27c2343d0ce219964527e0796f6ddadd60701ce6840fa801e8c2a960",
+      "dish_metadata_cafe2.csv": "ef9f800d7b9c2e7e9a9e7cda5cbb4cfe51c760a8c1af4c05786ccf051bf5d77d",
+      "ingredients_metadata.csv": "87a9bbd1fd2e28f09f16305a04946ddbe31eb7d9d03686d7e2fb3d8f19f3effb",
+      "depth_train_ids.txt": "d9702b71ade32b012fcb272f1f58b1d19178acd4536eccc651857760eab4bc30",
+      "depth_test_ids.txt": "6e43a5334a72bd06fa9c0d4b3bc86e2f57e5342b0b260d3fa003a76f7e39eca2"
+    }
+  },
+  "catalog": [
+    {
+      "id": "ingr_0000000002",
+      "name": "strawberries",
+      "per_gram": {
+        "calories": 0.33,
+        "fat_g": 0.003,
+        "carbs_g": 0.08,
+        "protein_g": 0.007
+      }
+    },
+    {
+      "id": "ingr_0000000179",
+      "name": "eggs",
+      "per_gram": {
+        "calories": 1.555,
+        "fat_g": 0.105,
+        "carbs_g": 0.012,
+        "protein_g": 0.125
+      }
+    },
+    {
+      "id": "ingr_0000000192",
+      "name": "yam",
+      "per_gram": {
+        "calories": 1.241,
+        "fat_g": 0.002,
+        "carbs_g": 0.294,
+        "protein_g": 0.016
+      }
+    },
+    {
+      "id": "ingr_0000000028",
+      "name": "chicken",
+      "per_gram": {
+        "calories": 1.65,
+        "fat_g": 0.036,
+        "carbs_g": 0.0,
+        "protein_g": 0.31
+      }
+    },
+    {
+      "id": "ingr_0000000014",
+      "name": "asparagus",
+      "per_gram": {
+        "calories": 0.204,
+        "fat_g": 0.001,
+        "carbs_g": 0.039,
+        "protein_g": 0.022
+      }
+    },
+    {
+      "id": "ingr_0000000027",
+      "name": "broccoli",
+      "per_gram": {
+        "calories": 0.35,
+        "fat_g": 0.004,
+        "carbs_g": 0.07,
+        "protein_g": 0.024
+      }
+    },
+    {
+      "id": "ingr_0000000077",
+      "name": "almonds",
+      "per_gram": {
+        "calories": 5.781,
+        "fat_g": 0.495,
+        "carbs_g": 0.227,
+        "protein_g": 0.224
+      }
+    },
+    {
+      "id": "ingr_0000000007",
+      "name": "cauliflower",
+      "per_gram": {
+        "calories": 0.25,
+        "fat_g": 0.003,
+        "carbs_g": 0.05,
+        "protein_g": 0.018
+      }
+    },
+    {
+      "id": "ingr_0000000010",
+      "name": "steak",
+      "per_gram": {
+        "calories": 2.71,
+        "fat_g": 0.19,
+        "carbs_g": 0.0,
+        "protein_g": 0.25
+      }
+    },
+    {
+      "id": "ingr_0000000036",
+      "name": "spinach (raw)",
+      "per_gram": {
+        "calories": 0.23,
+        "fat_g": 0.004,
+        "carbs_g": 0.036,
+        "protein_g": 0.029
+      }
+    },
+    {
+      "id": "ingr_0000000054",
+      "name": "apple",
+      "per_gram": {
+        "calories": 0.52,
+        "fat_g": 0.002,
+        "carbs_g": 0.14,
+        "protein_g": 0.003
+      }
+    }
+  ],
+  "samples": [
+    {
+      "id": "plate-01",
+      "name": "Cafeteria plate 1",
+      "dish_id": "dish_1557853429",
+      "split": "development",
+      "source_group": "ingr_0000000002|ingr_0000000179|ingr_0000000192",
+      "image_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1557853429/rgb.png",
+      "image_sha256": "0db3b1982ce8607d7a1717791e8521483d6bec314baa14e4b52e02f5cada2822",
+      "label_sha256": "6540e79ac7b349f4b94aa05008d817c334bc3c60748b3a5741bcce0aab53c712",
+      "reference": {
+        "grams": 276.0,
+        "nutrients": {
+          "calories": 330.152985,
+          "fat_g": 13.586999,
+          "carbs_g": 33.413998,
+          "protein_g": 17.637001
+        },
+        "ingredients": [
+          {
+            "id": "ingr_0000000002",
+            "name": "strawberries",
+            "grams": 57.0,
+            "nutrients": {
+              "calories": 18.81,
+              "fat_g": 0.171,
+              "carbs_g": 4.56,
+              "protein_g": 0.399
+            }
+          },
+          {
+            "id": "ingr_0000000179",
+            "name": "eggs",
+            "grams": 126.0,
+            "nutrients": {
+              "calories": 195.93,
+              "fat_g": 13.23,
+              "carbs_g": 1.512,
+              "protein_g": 15.75
+            }
+          },
+          {
+            "id": "ingr_0000000192",
+            "name": "yam",
+            "grams": 93.0,
+            "nutrients": {
+              "calories": 115.413,
+              "fat_g": 0.186,
+              "carbs_g": 27.342,
+              "protein_g": 1.488
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "plate-02",
+      "name": "Cafeteria plate 2",
+      "dish_id": "dish_1559590130",
+      "split": "development",
+      "source_group": "ingr_0000000014|ingr_0000000028",
+      "image_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1559590130/rgb.png",
+      "image_sha256": "9cb3264142a8d9fc89d7b5dad482bde2d1acd857e2dd7107709b6620308d94ae",
+      "label_sha256": "ccc7eff5c6b142b2e7e9c62f4648343e47b205adb67c9390a1e845a859ac1263",
+      "reference": {
+        "grams": 152.0,
+        "nutrients": {
+          "calories": 194.405991,
+          "fat_g": 4.107,
+          "carbs_g": 1.521,
+          "protein_g": 35.888
+        },
+        "ingredients": [
+          {
+            "id": "ingr_0000000014",
+            "name": "asparagus",
+            "grams": 39.0,
+            "nutrients": {
+              "calories": 7.956,
+              "fat_g": 0.039,
+              "carbs_g": 1.521,
+              "protein_g": 0.858
+            }
+          },
+          {
+            "id": "ingr_0000000028",
+            "name": "chicken",
+            "grams": 113.0,
+            "nutrients": {
+              "calories": 186.45,
+              "fat_g": 4.068,
+              "carbs_g": 0.0,
+              "protein_g": 35.03
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "plate-03",
+      "name": "Cafeteria plate 3",
+      "dish_id": "dish_1558725286",
+      "split": "development",
+      "source_group": "ingr_0000000007|ingr_0000000027|ingr_0000000077",
+      "image_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1558725286/rgb.png",
+      "image_sha256": "121e0bc9eae3609a6faa5f0d4b29e45894605cfbd5c23ac070f99d6bd5c44d9d",
+      "label_sha256": "3a6b92d78e4019c966356b42946ab06b75a7504ae96034cec423def4df73d25d",
+      "reference": {
+        "grams": 308.0,
+        "nutrients": {
+          "calories": 816.792053,
+          "fat_g": 65.965004,
+          "carbs_g": 40.704002,
+          "protein_g": 33.318001
+        },
+        "ingredients": [
+          {
+            "id": "ingr_0000000027",
+            "name": "broccoli",
+            "grams": 97.0,
+            "nutrients": {
+              "calories": 33.95,
+              "fat_g": 0.388,
+              "carbs_g": 6.79,
+              "protein_g": 2.328
+            }
+          },
+          {
+            "id": "ingr_0000000077",
+            "name": "almonds",
+            "grams": 132.0,
+            "nutrients": {
+              "calories": 763.092,
+              "fat_g": 65.34,
+              "carbs_g": 29.964,
+              "protein_g": 29.568
+            }
+          },
+          {
+            "id": "ingr_0000000007",
+            "name": "cauliflower",
+            "grams": 79.0,
+            "nutrients": {
+              "calories": 19.75,
+              "fat_g": 0.237,
+              "carbs_g": 3.95,
+              "protein_g": 1.422
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "plate-04",
+      "name": "Cafeteria plate 4",
+      "dish_id": "dish_1559843492",
+      "split": "development",
+      "source_group": "ingr_0000000002|ingr_0000000027",
+      "image_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1559843492/rgb.png",
+      "image_sha256": "66d5998392952037402ff85c71c81fa670cecff0ca8fbcdeb8821e25768d24b5",
+      "label_sha256": "7493b6b28d8c06f2493f298f6c8a4e41fea8f69134491e81b7892d738323b57d",
+      "reference": {
+        "grams": 95.0,
+        "nutrients": {
+          "calories": 31.710001,
+          "fat_g": 0.303,
+          "carbs_g": 7.42,
+          "protein_g": 0.971
+        },
+        "ingredients": [
+          {
+            "id": "ingr_0000000027",
+            "name": "broccoli",
+            "grams": 18.0,
+            "nutrients": {
+              "calories": 6.3,
+              "fat_g": 0.072,
+              "carbs_g": 1.26,
+              "protein_g": 0.432
+            }
+          },
+          {
+            "id": "ingr_0000000002",
+            "name": "strawberries",
+            "grams": 77.0,
+            "nutrients": {
+              "calories": 25.41,
+              "fat_g": 0.231,
+              "carbs_g": 6.16,
+              "protein_g": 0.539
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "plate-05",
+      "name": "Cafeteria plate 5",
+      "dish_id": "dish_1557862783",
+      "split": "holdout",
+      "source_group": "ingr_0000000007|ingr_0000000010|ingr_0000000028",
+      "image_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1557862783/rgb.png",
+      "image_sha256": "ee5cea71bf9ca69cf3af9d66d753a93f52e0569ab31dd0ace49050f7488ea7e3",
+      "label_sha256": "a91bd59cf449fb21cc72aafe51017ff6427452f1d748c4e3e193167795cee537",
+      "reference": {
+        "grams": 258.0,
+        "nutrients": {
+          "calories": 442.97998,
+          "fat_g": 24.919001,
+          "carbs_g": 3.85,
+          "protein_g": 50.416
+        },
+        "ingredients": [
+          {
+            "id": "ingr_0000000007",
+            "name": "cauliflower",
+            "grams": 77.0,
+            "nutrients": {
+              "calories": 19.25,
+              "fat_g": 0.231,
+              "carbs_g": 3.85,
+              "protein_g": 1.386
+            }
+          },
+          {
+            "id": "ingr_0000000010",
+            "name": "steak",
+            "grams": 118.0,
+            "nutrients": {
+              "calories": 319.78,
+              "fat_g": 22.42,
+              "carbs_g": 0.0,
+              "protein_g": 29.5
+            }
+          },
+          {
+            "id": "ingr_0000000028",
+            "name": "chicken",
+            "grams": 63.0,
+            "nutrients": {
+              "calories": 103.95,
+              "fat_g": 2.268,
+              "carbs_g": 0.0,
+              "protein_g": 19.53
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "plate-06",
+      "name": "Cafeteria plate 6",
+      "dish_id": "dish_1558546663",
+      "split": "holdout",
+      "source_group": "ingr_0000000036|ingr_0000000054|ingr_0000000077",
+      "image_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1558546663/rgb.png",
+      "image_sha256": "8b28092086f2309c1ed19fc1ce02eb99b1ec5b6b0e410d096fe1dc9f2120089c",
+      "label_sha256": "f19095ba25ab4bc01fa6ac2b4dea6bf5696b1ff8204529949b1e331e49583988",
+      "reference": {
+        "grams": 197.0,
+        "nutrients": {
+          "calories": 330.734009,
+          "fat_g": 22.108002,
+          "carbs_g": 30.264,
+          "protein_g": 10.601
+        },
+        "ingredients": [
+          {
+            "id": "ingr_0000000036",
+            "name": "spinach (raw)",
+            "grams": 11.0,
+            "nutrients": {
+              "calories": 2.53,
+              "fat_g": 0.044,
+              "carbs_g": 0.396,
+              "protein_g": 0.319
+            }
+          },
+          {
+            "id": "ingr_0000000077",
+            "name": "almonds",
+            "grams": 44.0,
+            "nutrients": {
+              "calories": 254.364,
+              "fat_g": 21.78,
+              "carbs_g": 9.988,
+              "protein_g": 9.856
+            }
+          },
+          {
+            "id": "ingr_0000000054",
+            "name": "apple",
+            "grams": 142.0,
+            "nutrients": {
+              "calories": 73.84,
+              "fat_g": 0.284,
+              "carbs_g": 19.88,
+              "protein_g": 0.426
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

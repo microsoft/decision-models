@@ -1,0 +1,76 @@
+.sql-search-pane-body h3 { margin: 20px 0 10px; font-size: 14px; }
+.sql-search-pane-body p { margin: 8px 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.sql-search-pane-body { padding: 16px; min-height: 0; overflow: auto; }
+.sql-search-pane-body label { display: grid; gap: 6px; font-size: 12px; margin: 12px 0; }
+.sql-search-pane-body select { width: 100%; padding: 8px; background: var(--surface); color: var(--foreground); border: 1px solid var(--border); border-radius: 4px; }
+.sql-search-schema div { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; font-size: 11px; }
+.sql-search-schema dd { color: var(--muted); }
+.sql-search-inspector div { padding: 6px 0; font-size: 12px; border-bottom: 1px solid var(--border); }
+.sql-search-inspector dt { font-weight: 600; }
+.sql-search-inspector dd { margin: 5px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sql-search-pane-body details { margin: 16px 0; font-size: 12px; }
+.sql-search-pane-body details code { display: block; overflow-wrap: anywhere; }
+.sql-search-pane-body pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; }
+.sql-search-editor { margin: 16px 0; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); box-shadow: 0 1px 3px #00000006; transition: border-color .15s, box-shadow .15s; }
+.sql-search-editor:focus-within { border-color: var(--border-strong); box-shadow: 0 0 0 3px color-mix(in srgb, var(--foreground) 6%, transparent); }
+.sql-search-editor-toolbar { min-height: 40px; padding: 8px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--border); color: var(--muted); background: color-mix(in srgb, var(--surface) 75%, var(--background)); font-size: 11px; }
+.sql-search-editor-toolbar > span { display: inline-flex; align-items: center; gap: 8px; font-weight: 550; }
+.sql-search-editor-badge { padding: 2px 6px; border: 1px solid var(--border); border-radius: 5px; color: var(--muted); background: var(--surface); font: 10px var(--font-geist-mono), ui-monospace, monospace; }
+.sql-search-editor-toolbar kbd { color: var(--muted); font: 10px var(--font-geist-mono), ui-monospace, monospace; }
+.sql-search .dataset-sql-editor { margin: 0; border: 0; border-radius: 0; }
+.sql-search .cm-editor.cm-focused { outline: none; }
+.sql-search .cm-scroller { line-height: 1.8; }
+.sql-search .cm-content { min-height: 200px; padding: 14px 0; }
+.sql-search .cm-gutterElement { padding-inline: 12px; }
+.sql-search button:disabled { opacity: .5; cursor: not-allowed; }
+.sql-search-functions { overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.sql-search-reference { position: relative; }
+.sql-search-reference .sql-search-install-trigger { position: absolute; top: 16px; right: 40px; display: inline-flex; align-items: center; gap: 6px; }
+.sql-search-functions summary { padding: 14px 124px 14px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; transition: background .15s; }
+.sql-search-functions summary::-webkit-details-marker { display: none; }
+.sql-search-functions summary:hover { background: color-mix(in srgb, var(--surface) 60%, var(--background)); }
+.sql-search-reference-icon { width: 30px; height: 30px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 7px; color: var(--muted); }
+.sql-search-reference-title { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.sql-search-reference-title strong { font-size: 12px; font-weight: 550; }
+.sql-search-reference-title small { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.sql-search-reference-chevron { position: absolute; right: 14px; top: 24px; color: var(--muted); transition: transform .15s; }
+.sql-search-functions[open] .sql-search-reference-chevron { transform: rotate(180deg); }
+.sql-search-reference-body { padding: 0 14px 14px; border-top: 1px solid var(--border); }
+.sql-search-function { padding: 14px 0; border-bottom: 1px solid var(--border); }
+.sql-search-signature { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.sql-search-pane-body .sql-search-functions code { display: inline; font-size: 11px; overflow-wrap: anywhere; }
+.sql-search-signature > span { padding: 3px 6px; border: 1px solid var(--border); border-radius: 5px; color: var(--muted); font: 9px var(--font-geist-mono), ui-monospace, monospace; }
+.sql-search-pane-body .sql-search-function p { margin-bottom: 0; }
+.sql-search-limits { margin: 14px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--border); border-radius: 7px; }
+.sql-search-limits > div { min-width: 0; padding: 10px; }
+.sql-search-limits > div + div { border-left: 1px solid var(--border); }
+.sql-search-limits dt { color: var(--muted); font-size: 10px; }
+.sql-search-limits dd { margin: 6px 0 0; font: 11px var(--font-geist-mono), ui-monospace, monospace; overflow-wrap: anywhere; }
+.sql-search-pane-body .sql-search-budget-note { margin-bottom: 0; font-size: 11px; }
+.sql-search-budget-note strong { color: var(--foreground); font-weight: 550; }
+.sql-search-results-scroll { overflow: auto; max-height: 420px; border: 1px solid var(--border); }
+.sql-search table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+.sql-search th, .sql-search td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; max-width: 400px; overflow-wrap: anywhere; }
+.sql-search th { background: var(--surface-muted); position: sticky; top: 0; }
+.sql-search th small { display: block; color: var(--muted); font-weight: 400; margin-top: 4px; }
+.sql-search .sql-search-error { margin: 0; padding: 12px 24px; color: var(--console-danger); border-bottom: 1px solid var(--border); white-space: pre-wrap; }
+.sql-search .sql-search-warning { color: var(--console-danger); }
+.sql-search-loading { padding: 24px; }
+.sql-search-install-dialog { width: min(720px, calc(100vw - 32px)); max-height: 88dvh; display: flex; flex-direction: column; padding: 24px; }
+.sql-search-install-heading, .sql-search-install-example-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.sql-search-install-heading .icon-button { flex-shrink: 0; }
+.sql-search-install-heading h2 { margin: 0; }
+.sql-search-install-dialog > p { margin: 12px 0 0; }
+.sql-search-install-body { overflow: auto; min-height: 0; margin-top: 20px; padding-right: 4px; font-size: 12px; line-height: 1.7; }
+.sql-search-install-body h3 { margin: 20px 0 8px; color: var(--foreground); font-size: 13px; font-weight: 550; }
+.sql-search-install-body p { margin: 8px 0; color: var(--muted); }
+.sql-search-install-body code { font-family: var(--font-geist-mono), ui-monospace, monospace; overflow-wrap: anywhere; }
+.sql-search-install-body pre { overflow: auto; padding: 14px; margin: 12px 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-muted); font-size: 11px; line-height: 1.8; }
+.sql-search-install-body pre code { white-space: pre; }
+.sql-search-install-note { padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-muted); color: var(--muted); }
+.sql-search-install-example-heading h3 { margin-bottom: 0; }
+.sql-search-install-example-heading button { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.sql-search-install-body [role="alert"] { color: var(--console-danger); }
+@media (prefers-reduced-motion: reduce) {
+  .sql-search-editor, .sql-search-functions summary, .sql-search-reference-chevron { transition: none; }
+}

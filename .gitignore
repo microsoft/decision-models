@@ -1,0 +1,13 @@
+.env
+.env.local
+.env.*.local
+.venv/
+.local/
+node_modules/
+.next/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+*.tsbuildinfo
+.DS_Store

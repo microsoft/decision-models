@@ -1,0 +1,21 @@
+{
+  "id": "sql-search",
+  "title": "SQL Search",
+  "description": "Run real SQL with semantic predicates over a synthetic support corpus.",
+  "href": "/demos/sql-search",
+  "category": "Search",
+  "releaseStage": "GA",
+  "capabilities": [
+    "text",
+    "noul",
+    "sql",
+    "cancellation"
+  ],
+  "source": "playgrounds/sql_search",
+  "frontend": "playgrounds/sql_search/frontend/page.tsx",
+  "backend": "playgrounds/sql_search/backend/router.py",
+  "tests": [
+    "playgrounds/sql_search/backend/test_sql_search.py",
+    "playgrounds/sql_search/frontend/sql-search-lab.test.tsx"
+  ]
+}

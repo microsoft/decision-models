@@ -1,0 +1,19 @@
+{
+  "id": "firewall",
+  "title": "Firewall",
+  "description": "Gate consequential agent actions with focused risk signals and code policy.",
+  "href": "/demos/firewall",
+  "category": "Data Labeling",
+  "releaseStage": "GA",
+  "capabilities": [
+    "text",
+    "noul",
+    "batch"
+  ],
+  "source": "playgrounds/firewall",
+  "frontend": "playgrounds/firewall/frontend/page.tsx",
+  "backend": "playgrounds/firewall/backend/profile.py",
+  "tests": [
+    "playgrounds/firewall/backend/test_profile.py"
+  ]
+}
