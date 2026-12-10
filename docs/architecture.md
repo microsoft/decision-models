@@ -38,9 +38,33 @@ metadata; each domain retains its existing typed answer and probability checks.
 SDK wire-body debug logs are suppressed so prompts and responses stay out of
 transport diagnostics. New playgrounds use this adapter, not their own SDK client.
 
-The source structure intentionally resembles the hosted playground's
-Next.js/FastAPI implementation to minimize porting and maintenance. Portable
-domain UI/logic can be copied into a hosting app; that app must apply its own
+Each playground has one source directory, with its implementation rather than
+only a README pointing into the apps:
+
+```text
+playgrounds/query_router/
+  README.md
+  playground.json
+  frontend/                 # Page, components, CSS, state, schemas, UI tests
+  backend/                  # Questions, routes, policy, fixtures, Python tests
+apps/web/                   # Next.js adapters, catalog, shared UI and API bridge
+apps/api/                   # FastAPI composition, Foundry core, shared engines
+```
+
+Folder names are Python identifiers; route IDs remain hyphenated. Next.js pages
+explicitly re-export a playground's `frontend/page.tsx`. Python directly imports
+`playgrounds.<name>.backend`; the API wheel packages the same source folders and
+editable installs expose them without copying or runtime module loading.
+The root Python project packages both the API core and the playgrounds; its
+`pyproject.toml` and `uv.lock` live at the repository root. The root npm workspace
+hoists dependencies so both the app and external
+playground components resolve one React installation. Shared domain engines
+stay shared: the four decision labs each own their Python profile and page,
+but reuse one React workspace and durable batch implementation.
+Multimodal owns Food Profiler as a subfeature in the same folder.
+Static datasets served at existing URLs remain in `apps/web/public`.
+
+Portable domain UI/logic can be copied into a hosting app; that app must apply its own
 authentication, quotas, telemetry, and curated route registration around it.
 Do not add those hosting services to this local application.
 
@@ -53,7 +77,7 @@ SQLite file before dispatch. Reconnecting with the same execution ID never
 repeats inference, even after restart. Interrupted executions expose saved
 results and a visible error; they are not automatically restarted. Shared
 concurrency and time/history bounds keep local execution finite.
-See [the batch guide](../playgrounds/code-reviewer/README.md).
+See [the batch guide](../playgrounds/code_reviewer/README.md).
 
 SQL runs in its own bounded worker process with DuckDB external access disabled.
 Browser and API mutation limits remain 300 KB for text routes; only explicitly

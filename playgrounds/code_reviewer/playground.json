@@ -1,0 +1,19 @@
+{
+  "id": "code-reviewer",
+  "title": "Code reviewer",
+  "description": "Classify correctness, security, reliability, and maintainability risks in code.",
+  "href": "/demos/code-reviewer",
+  "category": "Data Labeling",
+  "releaseStage": "GA",
+  "capabilities": [
+    "text",
+    "noul",
+    "batch"
+  ],
+  "source": "playgrounds/code_reviewer",
+  "frontend": "playgrounds/code_reviewer/frontend/page.tsx",
+  "backend": "playgrounds/code_reviewer/backend/profile.py",
+  "tests": [
+    "playgrounds/code_reviewer/backend/test_profile.py"
+  ]
+}

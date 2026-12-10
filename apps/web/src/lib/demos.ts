@@ -1,13 +1,13 @@
 import { z } from "zod";
 import { Database, GitPullRequest, Images, ListFilter, MonitorUp, ScanSearch, ShieldCheck, SlidersHorizontal } from "lucide-react";
-import queryRouter from "../../../../playgrounds/query-router/playground.json";
-import ticketRouter from "../../../../playgrounds/ticket-router/playground.json";
+import queryRouter from "../../../../playgrounds/query_router/playground.json";
+import ticketRouter from "../../../../playgrounds/ticket_router/playground.json";
 import firewall from "../../../../playgrounds/firewall/playground.json";
-import codeReviewer from "../../../../playgrounds/code-reviewer/playground.json";
-import onboarding from "../../../../playgrounds/product-onboarding/playground.json";
-import sqlSearch from "../../../../playgrounds/sql-search/playground.json";
-import computerUse from "../../../../playgrounds/computer-use/playground.json";
-import multimodal from "../../../../playgrounds/image-classifier/playground.json";
+import codeReviewer from "../../../../playgrounds/code_reviewer/playground.json";
+import onboarding from "../../../../playgrounds/product_onboarding/playground.json";
+import sqlSearch from "../../../../playgrounds/sql_search/playground.json";
+import computerUse from "../../../../playgrounds/computer_use/playground.json";
+import multimodal from "../../../../playgrounds/image_classifier/playground.json";
 
 const manifestSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),

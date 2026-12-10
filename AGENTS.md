@@ -7,19 +7,28 @@ Use Next.js/React/TypeScript in `apps/web` and Python/FastAPI in `apps/api`.
 Keep the code small and explicit: no plugin framework, generic dependency
 injection container, or additional services for a standalone playground.
 
-- `apps/web/src/app`: thin pages and local server API bridge.
-- `apps/web/src/components`: shared playground shell/editors and domain UI.
-- `apps/web/src/lib`: typed contracts, validation, browser client, catalog.
+- `playgrounds/<name>/frontend`: domain React UI, styles, state, schemas, tests.
+- `playgrounds/<name>/backend`: Python questions, policy, routes, fixtures, tests.
+- `playgrounds/<name>/playground.json` and `README.md`: metadata and local guide.
+- `apps/web/src/app`: thin page re-exports and local server API bridge.
+- `apps/web/src/components`: shared playground shell, editors, decision-lab engine.
+- `apps/web/src/lib`: shared contracts, browser client, and resource catalogs.
 - `apps/api/src/decision_playgrounds/core`: Foundry transport and configuration.
-- `apps/api/src/decision_playgrounds/playgrounds`: domain questions and policy.
-- `playgrounds/<id>`: public guide and manifest linking the implementation.
+- `apps/api/src/decision_playgrounds/shared`: shared decision-lab types and execution.
 - `.github/skills`: published agent workflows.
 
 Reuse shared styles, fonts, theme toggle, editors, and playground panels. Preserve
 the hosted playground's appearance and behavior when porting code. Avoid
 duplicating a component or extracting an abstraction before there is a real need.
-Keep routes and imports explicit. The catalog reads playground manifests; it
-does not dynamically execute their module paths.
+Keep routes and imports explicit. Use Python-compatible folder names such as
+`query_router`; public IDs and URLs remain hyphenated (`query-router`).
+Frontend code imports shared modules through `@/` and playground code through
+`@playgrounds/`. Python imports `playgrounds.<name>.backend` directly. The root
+npm workspace and Python project configuration include these folders; do not copy
+implementations back into the app roots or add per-playground package manifests.
+Dependencies and lockfiles for both languages live at the repository root
+(the web dependency declarations remain in its npm workspace manifest).
+The catalog reads playground manifests; it does not dynamically execute them.
 
 ## Local execution and secrets
 

@@ -10,7 +10,7 @@
     "dev": "next dev --turbopack --hostname 127.0.0.1",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
-    "lint": "eslint .",
+    "lint": "eslint ../..",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

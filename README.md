@@ -37,14 +37,18 @@ make dev
 Open **http://127.0.0.1:3005** to browse **Community Resources**. Each playground card
 links to the interactive workspace and its source code:
 
-- [Query router](playgrounds/query-router/README.md)
-- [Ticket router](playgrounds/ticket-router/README.md)
-- [Firewall](playgrounds/firewall/README.md)
-- [Code reviewer](playgrounds/code-reviewer/README.md)
-- [Product Onboarding](playgrounds/product-onboarding/README.md)
-- [SQL Search](playgrounds/sql-search/README.md)
-- [Computer use](playgrounds/computer-use/README.md)
-- [Multimodal](playgrounds/image-classifier/README.md), including Food Profiler
+- [Query router](playgrounds/query_router/)
+- [Ticket router](playgrounds/ticket_router/)
+- [Firewall](playgrounds/firewall/)
+- [Code reviewer](playgrounds/code_reviewer/)
+- [Product Onboarding](playgrounds/product_onboarding/)
+- [SQL Search](playgrounds/sql_search/)
+- [Computer use](playgrounds/computer_use/)
+- [Multimodal](playgrounds/image_classifier/), including Food Profiler
+
+Each linked folder contains its actual `frontend/` and `backend/` implementation,
+domain tests, guide, and manifest. Shared UI and Foundry infrastructure stay in
+`apps/`; Next.js routes are thin re-exports. See [the source layout](docs/architecture.md).
 
 Editors and default questions
 work before model configuration; live calls require Azure credentials and

@@ -43,7 +43,7 @@ import {
   estimateUsageCostUsd,
   formatEstimatedCost,
   sumEstimatedCosts,
-} from "@/lib/computer-use/cost";
+} from "@playgrounds/computer_use/frontend/state/cost";
 import type { SpecFieldInput } from "@/lib/system-one-spec";
 import "./decision-lab.css";
 

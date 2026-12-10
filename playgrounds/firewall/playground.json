@@ -5,9 +5,15 @@
   "href": "/demos/firewall",
   "category": "Data Labeling",
   "releaseStage": "GA",
-  "capabilities": ["text", "noul", "batch"],
+  "capabilities": [
+    "text",
+    "noul",
+    "batch"
+  ],
   "source": "playgrounds/firewall",
-  "frontend": "apps/web/src/components/decision-labs/decision-lab.tsx",
-  "backend": "apps/api/src/decision_playgrounds/playgrounds/decision_labs",
-  "tests": ["apps/api/tests/test_decision_labs.py", "apps/web/src/components/decision-labs/decision-lab.test.tsx"]
+  "frontend": "playgrounds/firewall/frontend/page.tsx",
+  "backend": "playgrounds/firewall/backend/profile.py",
+  "tests": [
+    "playgrounds/firewall/backend/test_profile.py"
+  ]
 }

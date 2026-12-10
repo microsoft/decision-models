@@ -6,7 +6,7 @@ Explore these demonstrations of Microsoft Decision Models. Some demos require se
 
 ### Run in this repository
 
-- **[Query router](playgrounds/query-router/README.md):** Edit typed questions and
+- **[Query router](playgrounds/query_router/):** Edit typed questions and
   classify queries in a local Next.js/FastAPI playground using your Foundry
   deployment. See the [local quickstart](README.md#local-playgrounds).
 

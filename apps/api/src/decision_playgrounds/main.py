@@ -11,13 +11,13 @@ from decision_playgrounds.core.errors import ServiceError
 from decision_playgrounds.core.foundry import Foundry
 from decision_playgrounds.core.http import track_pi_calls
 from decision_playgrounds.core.request_body import BoundedBody
-from decision_playgrounds.playgrounds.classifier.router import router as classifier_router
-from decision_playgrounds.playgrounds.computer_use.router import router as computer_router
-from decision_playgrounds.playgrounds.decision_labs.batch import LocalBatches
-from decision_playgrounds.playgrounds.decision_labs.router import router as decision_router
-from decision_playgrounds.playgrounds.image_classifier.router import router as image_router
-from decision_playgrounds.playgrounds.sql_search.router import router as sql_router
-from decision_playgrounds.playgrounds.sql_search.service import SQLSearch
+from decision_playgrounds.shared.decision_labs.batch import LocalBatches
+from decision_playgrounds.shared.decision_labs.router import router as decision_router
+from playgrounds.computer_use.backend.router import router as computer_router
+from playgrounds.image_classifier.backend.router import router as image_router
+from playgrounds.query_router.backend.router import router as classifier_router
+from playgrounds.sql_search.backend.router import router as sql_router
+from playgrounds.sql_search.backend.service import SQLSearch
 
 logger = logging.getLogger(__name__)
 MAX_BODY_BYTES = 300_000

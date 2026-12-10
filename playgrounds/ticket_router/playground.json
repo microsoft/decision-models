@@ -1,0 +1,21 @@
+{
+  "id": "ticket-router",
+  "title": "Ticket router",
+  "description": "Route support tickets using typed queue, urgency, and escalation signals.",
+  "href": "/demos/ticket-router",
+  "category": "Routing",
+  "releaseStage": "GA",
+  "capabilities": [
+    "text",
+    "choice",
+    "noul",
+    "score",
+    "batch"
+  ],
+  "source": "playgrounds/ticket_router",
+  "frontend": "playgrounds/ticket_router/frontend/page.tsx",
+  "backend": "playgrounds/ticket_router/backend/profile.py",
+  "tests": [
+    "playgrounds/ticket_router/backend/test_profile.py"
+  ]
+}
