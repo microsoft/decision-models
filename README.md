@@ -3,6 +3,62 @@ Home for Microsoft Decision Models
 
 Welcome to the developer home for Microsoft decision models!  This site does not contain the models themselves, but it contains a lot of resources to help you use them effectively.  
 
+## Local playgrounds
+
+Run interactive playgrounds on your computer using **Next.js/React/TypeScript
+and Python/FastAPI**, with your own Microsoft Foundry deployment. No site
+account, GitHub OAuth application, or hosted credits are required.
+
+Requirements: Node.js 22.18+ (CI uses Node 26), Python 3.12+, `uv`, and Azure CLI.
+The commands below use `make` on macOS/Linux.
+
+```bash
+git clone https://github.com/microsoft/decision-models.git
+cd decision-models
+make setup
+```
+
+Edit the generated, ignored root `.env.local`:
+
+```dotenv
+FOUNDRY_ENDPOINT=https://YOUR-RESOURCE.services.ai.azure.com/providers/microsoft
+FOUNDRY_DEPLOYMENT=YOUR-DEPLOYMENT-NAME
+```
+
+Use the deployment name from your Foundry resource; it may differ from the
+underlying model name. Then:
+
+```bash
+az login
+make doctor
+make dev
+```
+
+Open **http://127.0.0.1:3005**. The first playground is
+[Query router](playgrounds/query-router/README.md). Editors and default questions
+work before model configuration; live calls require Azure credentials and
+**Cognitive Services User** access on your Foundry resource. Calls send your
+inputs to that resource and may incur charges. `doctor` checks configuration
+and Azure credentials without making a billable model call; deployment access
+is verified only by a real run.
+
+`make setup` installs locked dependencies and never overwrites `.env.local`.
+`make dev` starts both loopback-only servers and stops them on Ctrl+C. If ports
+are occupied, set `WEB_PORT` and `API_PORT` in `.env.local`; do not stop another
+checkout's servers. Restart after changing configuration.
+
+- Offline validation: `make check`.
+- Production-mode local preview: `make build && make start` (no site auth).
+- API documentation: **http://127.0.0.1:8000/docs**, using your configured API port.
+- Missing/expired Azure login: rerun `az login` for the deployment's tenant.
+- Access denied: verify Azure role assignments and resource network restrictions.
+- Do not expose these unauthenticated local services over a network or tunnel.
+
+Read [architecture](docs/architecture.md), [contribution instructions](CONTRIBUTING.md),
+and [agent guidance](AGENTS.md). Published agent skills:
+[Add playground](.github/skills/add-playground/SKILL.md) and
+[Hillclimb MD1](.github/skills/hillclimb-md1/SKILL.md).
+
 ## What is a decision model?
 
 A decision model makes a focused judgment about an input and returns a structured, numeric answer instead of generated text. You give it a **state** (the thing to judge: text, JSON, or an image) and one or more **questions**. It returns an answer and probabilities for each question. Microsoft-Decision-1.1 supports text, JSON, and image input, including photos and screenshots.

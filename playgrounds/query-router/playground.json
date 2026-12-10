@@ -1,0 +1,16 @@
+{
+  "id": "query-router",
+  "title": "Query router",
+  "description": "Edit two typed Choice questions and classify queries with Microsoft-Decision-1.",
+  "href": "/demos/query-router",
+  "category": "Query classification",
+  "releaseStage": "GA",
+  "capabilities": ["foundry-md1"],
+  "source": "playgrounds/query-router",
+  "frontend": "apps/web/src/components/classifier/classifier-lab.tsx",
+  "backend": "apps/api/src/decision_playgrounds/playgrounds/classifier/router.py",
+  "tests": [
+    "apps/web/src/components/classifier/classifier-lab.test.tsx",
+    "apps/api/tests/test_classifier.py"
+  ]
+}
