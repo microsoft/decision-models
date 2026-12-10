@@ -30,26 +30,25 @@ export default function Home() {
             <span className="catalog-hero-node catalog-hero-merge"><GitPullRequest size={24} strokeWidth={1.5} /></span>
             <span className="catalog-hero-node catalog-hero-terminal"><Terminal size={24} strokeWidth={1.5} /></span>
             <span className="catalog-hero-node catalog-hero-github"><Github size={27} strokeWidth={1.5} /></span>
-            <span className="catalog-hero-commit catalog-hero-commit-left"><i /> idea / build / share</span>
+            <span className="catalog-hero-commit catalog-hero-commit-left"><i /> community / playgrounds</span>
             <span className="catalog-hero-commit catalog-hero-commit-right"><i /> pull request merged</span>
           </div>
           <div className="catalog-hero-content">
-          <p className="catalog-eyebrow"><span aria-hidden="true" /> OPEN SOURCE. OPEN POSSIBILITIES.</p>
+          <p className="catalog-eyebrow"><span aria-hidden="true" /> Microsoft Open Source</p>
           <h1 id="catalog-title">Community<br /><span className="catalog-title-accent">Playgrounds.</span></h1>
-          <p className="catalog-intro">Small decisions. Real possibilities. Explore what you can build with
-            Microsoft-Decision-1, then make it your own.</p>
+          <p className="catalog-intro">Open-source examples for Microsoft-Decision-1.
+            Run and extend interactive playgrounds using your Microsoft Foundry deployment.</p>
           <div className="catalog-hero-actions">
             <a className="catalog-primary" href="#setup"><Terminal size={15} aria-hidden="true" /> Get started locally <ArrowRight size={15} aria-hidden="true" /></a>
             <a className="catalog-text-link" href={`${publicRepository}/blob/main/CONTRIBUTING.md`}>Contribute a playground <ArrowUpRight size={15} aria-hidden="true" /></a>
           </div>
-          <p className="catalog-local-note">Your computer. Your Foundry deployment. No site sign-in.</p>
           </div>
         </section>
 
         <section className="catalog-collection" aria-labelledby="collection-title">
           <div className="catalog-collection-heading">
             <div><h2 id="collection-title">Explore the collection</h2><span className="catalog-count">{demos.length} playgrounds</span></div>
-            <span className="catalog-collection-note"><Code2 size={14} aria-hidden="true" /> Every experiment comes with the source.</span>
+            <span className="catalog-collection-note"><Code2 size={14} aria-hidden="true" /> Source code included</span>
           </div>
           <div className="catalog-grid">
             {demos.map((demo, index) => {
@@ -88,7 +87,7 @@ export default function Home() {
         <div className="catalog-guides">
           <section className="catalog-setup" id="setup" aria-labelledby="setup-title">
             <span className="catalog-guide-icon"><Terminal size={20} aria-hidden="true" /></span>
-            <h2 id="setup-title">From exploring to building.</h2>
+            <h2 id="setup-title">Local setup</h2>
             <p>Run <code>make setup</code>, then add your Foundry endpoint and deployment name
               to <code>.env.local</code>. Sign in to Azure and start your workspace:</p>
             <pre><code>{"az login\nmake doctor\nmake dev"}</code></pre>
@@ -98,10 +97,10 @@ export default function Home() {
           </section>
           <section className="catalog-contribute" aria-labelledby="contribute-title">
             <span className="catalog-guide-icon"><GitPullRequest size={20} aria-hidden="true" /></span>
-            <span className="catalog-eyebrow">BUILT TO BE REMIXED</span>
-            <h2 id="contribute-title">Your idea belongs here.</h2>
-            <p>Start with a playground. Make it yours. Share what you learn.
-              Our shared components and agent guides handle the groundwork.</p>
+            <span className="catalog-eyebrow">CONTRIBUTIONS</span>
+            <h2 id="contribute-title">Add a playground</h2>
+            <p>Use the shared components and agent instructions to develop a playground.
+              See the contribution guide for project structure and validation requirements.</p>
             <a className="catalog-text-link" href={`${publicRepository}/blob/main/CONTRIBUTING.md`}>Build with an agent <ArrowUpRight size={15} aria-hidden="true" /></a>
             <a className="catalog-skill-link" href={`${publicRepository}/tree/main/.github/skills/hillclimb-md1`}>Refine your decisions with Hillclimb MD1 <ArrowUpRight size={14} aria-hidden="true" /></a>
           </section>
@@ -109,7 +108,7 @@ export default function Home() {
       </main>
 
       <footer className="catalog-footer">
-        <span>Built in the open. Run on your terms.</span>
+        <span>Microsoft Decision Models</span>
         <a href={publicRepository}>microsoft / decision-models <ArrowUpRight size={13} aria-hidden="true" /></a>
       </footer>
     </div>

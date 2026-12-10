@@ -22,5 +22,5 @@ it("discloses editor-only previews and keeps local setup accessible from the her
   expect(within(extraction).getByText("Editor only")).toBeInTheDocument();
   const setupLink = screen.getByRole("link", { name: /Get started locally/ });
   expect(setupLink).toHaveAttribute("href", "#setup");
-  expect(screen.getByRole("region", { name: "From exploring to building." })).toHaveAttribute("id", "setup");
+  expect(screen.getByRole("region", { name: "Local setup" })).toHaveAttribute("id", "setup");
 });

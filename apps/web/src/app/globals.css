@@ -96,7 +96,6 @@ svg { flex-shrink: 0; }
 .catalog-primary:hover { box-shadow: 3px 3px 0 var(--foreground); transform: translate(-1px, -1px); }
 .catalog-text-link { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 550; text-underline-offset: 4px; }
 .catalog-text-link:hover, .catalog-source:hover, .catalog-footer a:hover, .catalog-skill-link:hover { text-decoration: underline; }
-.catalog-local-note { margin: 16px 0 0; color: var(--subtle); font: 10px/1.7 var(--font-geist-mono), monospace; }
 .catalog-collection-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 0 0 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
 .catalog-collection-heading > div { display: flex; align-items: center; gap: 12px; }
 .catalog-collection-heading h2 { margin: 0; font-size: 15px; font-weight: 550; letter-spacing: -.3px; }
@@ -176,7 +175,6 @@ svg { flex-shrink: 0; }
   .catalog h1 { font-size: clamp(40px, 10.5vw, 60px); }
   .catalog-intro { font-size: 14px; }
   .catalog-hero-actions { gap: 20px; }
-  .catalog-local-note { max-width: 270px; margin-inline: auto; line-height: 1.9; }
   .catalog-collection-note { font-size: 10px; }
   .catalog-grid, .catalog-guides { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .catalog-art-flow { padding-block: 12px; }
