@@ -4,7 +4,7 @@
 Browser: React playground + shared editors/styles
     -> Next.js same-origin, bounded API bridge
     -> FastAPI domain route + code policy
-    -> shared Foundry adapter + cached Azure CLI token
+    -> shared Foundry adapter + async TypeSafe SDK + cached Azure CLI token
     -> developer's Foundry deployment
 ```
 
@@ -24,6 +24,19 @@ There is no product telemetry, customer identity, account/quota status endpoint,
 Cosmos database, or OAuth dependency. Model usage comes from the configured
 Foundry resource. Transport preserves bounded rate-limit retries, safe
 connection retries, response validation, cancellation, and explicit errors.
+
+The Foundry adapter reuses one `AsyncTypeSafeClient` with a custom transport that
+borrows the application's HTTPX connection pool. That transport owns retry
+safety, timeouts, timing, and sanitized errors; SDK retries and compression are
+disabled rather than layering a second execution policy on top. Azure tokens
+are supplied at dispatch, with one refresh after rejection.
+
+Multimodal requests use the SDK's `extra_body` option for Foundry's JSON/base64
+`assets`, not its multipart image helpers. A custom SDK response model validates
+the envelope without discarding optional answer fields or additional usage
+metadata; each domain retains its existing typed answer and probability checks.
+SDK wire-body debug logs are suppressed so prompts and responses stay out of
+transport diagnostics. New playgrounds use this adapter, not their own SDK client.
 
 The source structure intentionally resembles the hosted playground's
 Next.js/FastAPI implementation to minimize porting and maintenance. Portable

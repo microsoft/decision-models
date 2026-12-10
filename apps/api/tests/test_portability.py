@@ -133,4 +133,8 @@ async def test_multimodal_uses_user_deployment_and_shared_assets_without_private
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
         foundry = Foundry(settings, client)
         foundry.token.get = AsyncMock(return_value="offline-test-token")
-        await foundry.ask_multimodal({"task": "garment"}, [image], {"q": {"type": "choice"}})
+        await foundry.ask_multimodal(
+            {"task": "garment"},
+            [image],
+            {"q": {"type": "choice", "criteria": {"shirt": "Shirt", "other": "Other"}}},
+        )

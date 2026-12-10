@@ -57,6 +57,11 @@ Multimodal classification and Food Profiler require an image-capable MD1
 deployment. No generative model deployment is required. The slide corpus uses original
 synthetic fixtures instead of the hosted user-provided presentation.
 
+Backend inference uses the async Python
+[TypeSafe SDK](https://github.com/typesafe-ai/typesafe-sdk-python) through the
+shared Foundry adapter. Python remains available for DuckDB, image processing,
+and playground-specific tools; credentials never enter the browser.
+
 `make setup` installs locked dependencies and never overwrites `.env.local`.
 `make dev` starts both loopback-only servers and stops them on Ctrl+C. If ports
 are occupied, set `WEB_PORT` and `API_PORT` in `.env.local`; do not stop another

@@ -42,6 +42,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             finally:
                 await app.state.sql_search.close()
                 await app.state.decision_batches.close()
+                await app.state.system_one.close()
 
     app = FastAPI(title="Decision Model playgrounds", lifespan=lifespan)
     app.add_middleware(BoundedBody, max_bytes=MAX_BODY_BYTES)
