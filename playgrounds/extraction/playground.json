@@ -1,0 +1,13 @@
+{
+  "id": "extraction",
+  "title": "Extraction",
+  "description": "Explore typed fields and source evidence in the editor. Live extraction requires an unavailable private preview API.",
+  "href": "/demos/extraction",
+  "category": "Data Labeling",
+  "releaseStage": "Preview",
+  "capabilities": ["editor-only", "private-preview-unavailable"],
+  "source": "playgrounds/extraction",
+  "frontend": "apps/web/src/components/extraction/extraction-lab.tsx",
+  "backend": "apps/api/src/decision_playgrounds/playgrounds/extraction",
+  "tests": ["apps/api/tests/test_portability.py", "apps/web/src/components/extraction/extraction-lab.test.tsx"]
+}

@@ -12,6 +12,13 @@ from decision_playgrounds.core.foundry import Foundry
 from decision_playgrounds.core.http import track_pi_calls
 from decision_playgrounds.core.request_body import BoundedBody
 from decision_playgrounds.playgrounds.classifier.router import router as classifier_router
+from decision_playgrounds.playgrounds.computer_use.router import router as computer_router
+from decision_playgrounds.playgrounds.decision_labs.batch import LocalBatches
+from decision_playgrounds.playgrounds.decision_labs.router import router as decision_router
+from decision_playgrounds.playgrounds.extraction.router import router as extraction_router
+from decision_playgrounds.playgrounds.image_classifier.router import router as image_router
+from decision_playgrounds.playgrounds.sql_search.router import router as sql_router
+from decision_playgrounds.playgrounds.sql_search.service import SQLSearch
 
 logger = logging.getLogger(__name__)
 MAX_BODY_BYTES = 300_000
@@ -29,7 +36,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             limits=httpx.Limits(keepalive_expiry=60),
         ) as client:
             app.state.system_one = Foundry(settings, client)
-            yield
+            app.state.sql_search = SQLSearch(app.state.system_one)
+            app.state.decision_batches = LocalBatches(settings.local_data_dir / "batches.sqlite3")
+            try:
+                yield
+            finally:
+                await app.state.sql_search.close()
+                await app.state.decision_batches.close()
 
     app = FastAPI(title="Decision Model playgrounds", lifespan=lifespan)
     app.add_middleware(BoundedBody, max_bytes=MAX_BODY_BYTES)
@@ -77,6 +90,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {"configured": settings.configured, "authentication": "azure_cli"}
 
     app.include_router(classifier_router, prefix="/api")
+    app.include_router(decision_router, prefix="/api")
+    app.include_router(computer_router, prefix="/api")
+    app.include_router(sql_router, prefix="/api")
+    app.include_router(image_router, prefix="/api")
+    app.include_router(extraction_router, prefix="/api")
     return app
 
 

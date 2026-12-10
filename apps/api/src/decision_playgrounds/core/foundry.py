@@ -1,4 +1,6 @@
+import json
 from typing import Any, Literal
+from uuid import uuid4
 
 import httpx
 from pydantic import BaseModel
@@ -7,6 +9,7 @@ from decision_playgrounds.core.config import Settings
 from decision_playgrounds.core.entra import AzureCliToken
 from decision_playgrounds.core.errors import ServiceError
 from decision_playgrounds.core.http import post_json
+from decision_playgrounds.core.images import image_asset
 
 
 class ChoiceAnswer(BaseModel):
@@ -31,7 +34,12 @@ class Foundry:
         self.token = AzureCliToken()
 
     async def ask(
-        self, provider: Literal["pi"], state: Any, questions: dict[str, Any]
+        self,
+        provider: Literal["pi"],
+        state: Any,
+        questions: dict[str, Any],
+        *,
+        images: list[str] | None = None,
     ) -> tuple[dict[str, Any], dict[str, Any]]:
         if not self.settings.configured:
             raise ServiceError(
@@ -40,6 +48,14 @@ class Foundry:
                 "run az login, and restart make dev.",
                 code="foundry_not_configured",
             )
+        body = {"model": self.settings.foundry_deployment, "state": state, "questions": questions}
+        if images:
+            if len(images) > 8:
+                raise ServiceError(422, "Multimodal requests support at most eight shared images.")
+            assets = {f"image-{uuid4().hex}": image_asset(image) for image in images}
+            body.update(state={"context": state, "images": list(assets)}, assets=assets)
+            if len(json.dumps(body, ensure_ascii=False).encode()) > 32 * 1024 * 1024:
+                raise ServiceError(413, "The encoded multimodal request exceeds 32 MiB.")
         for attempt in range(2):
             token = await self.token.get()
             try:
@@ -47,11 +63,8 @@ class Foundry:
                     self.client,
                     f"{self.settings.foundry_endpoint}/v1/systemone",
                     headers={"Authorization": f"Bearer {token}"},
-                    body={
-                        "model": self.settings.foundry_deployment,
-                        "state": state,
-                        "questions": questions,
-                    },
+                    body=body,
+                    aml_model_errors=bool(images),
                     label="Foundry",
                     retry_rate_limits=True,
                     measure_pi=True,
@@ -85,3 +98,8 @@ class Foundry:
         ):
             raise ServiceError(502, "Foundry returned an invalid System One response.")
         return answers, usage
+
+    async def ask_multimodal(
+        self, state: Any, images: list[str], questions: dict[str, Any]
+    ) -> tuple[dict[str, Any], dict[str, Any]]:
+        return await self.ask("pi", state, questions, images=images)

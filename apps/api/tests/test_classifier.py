@@ -143,7 +143,7 @@ def test_local_boundary_rejects_cross_origin_bad_host_and_oversized_input(client
     )
     app.state.system_one.ask.assert_not_awaited()
     assert client.get("/api/admin").status_code == 404
-    assert client.get("/api/image-classifier/classify").status_code == 404
+    assert client.get("/api/not-a-playground/classify").status_code == 404
 
 
 def test_upstream_errors_are_explicit_and_sanitized(client, app):

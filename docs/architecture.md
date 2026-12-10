@@ -31,6 +31,21 @@ domain UI/logic can be copied into a hosting app; that app must apply its own
 authentication, quotas, telemetry, and curated route registration around it.
 Do not add those hosting services to this local application.
 
-The initial public slice is Query router. Other playgrounds can be added
-incrementally using [the contribution guide](adding-a-playground.md). Private
-Extraction and bounding-box preview services are not included.
+The catalog explicitly registers Query router, four decision labs, SQL Search,
+Computer use, Multimodal (including Food Profiler), and the Extraction editor.
+Private Extraction and bounding-box preview transports are not included:
+those editors show their limitation and live calls return `501 preview_unavailable`.
+All supported inference uses the same developer-configured Foundry adapter.
+
+Decision-lab batches persist admission and item results in an ignored local
+SQLite file before dispatch. Reconnecting with the same execution ID never
+repeats inference, even after restart. Interrupted executions expose saved
+results and a visible error; they are not automatically restarted. Shared
+concurrency and time/history bounds keep local execution finite.
+See [the batch guide](../playgrounds/code-reviewer/README.md).
+
+SQL runs in its own bounded worker process with DuckDB external access disabled.
+Browser and API mutation limits remain 300 KB for text routes; only explicitly
+listed image routes accept up to 32 MiB, with smaller per-image/schema limits.
+User-provided hosted slide assets are replaced with redistributable synthetic
+fixtures. Use [the contribution guide](adding-a-playground.md) for additional ports.

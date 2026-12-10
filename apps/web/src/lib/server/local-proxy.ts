@@ -2,13 +2,34 @@ import { z } from "zod";
 
 const portSchema = z.coerce.number().int().min(1024).max(65535);
 const MAX_BODY_BYTES = 300_000;
+const imageRoutes = new Set([
+  "image-classifier/classify", "image-classifier/boxes", "extraction/extract",
+  "macro-predictor/classify", "macro-predictor/predict",
+]);
 
 const routes = new Map([
   ["health", "GET"],
   ["configuration", "GET"],
   ["classifier/prompts", "GET"],
   ["classifier/classify", "POST"],
+  ["computer/decide", "POST"],
+  ["computer-use/decision", "POST"],
+  ["sql-search/corpus", "GET"],
+  ["sql-search/query", "POST"],
+  ["sql-search/cancel", "POST"],
+  ["image-classifier/classify", "POST"],
+  ["image-classifier/boxes", "POST"],
+  ["extraction/extract", "POST"],
+  ["macro-predictor/profile", "GET"],
+  ["macro-predictor/sample", "POST"],
+  ["macro-predictor/reference", "POST"],
+  ["macro-predictor/classify", "POST"],
+  ["macro-predictor/predict", "POST"],
 ]);
+for (const profile of ["ticket-router", "firewall", "code-reviewer", "product-onboarding"]) {
+  routes.set(`${profile}/profile`, "GET");
+  for (const action of ["evaluate", "policy", "batch"]) routes.set(`${profile}/${action}`, "POST");
+}
 
 export async function localProxy(request: Request, path: string[]) {
   const route = path.join("/");
@@ -26,6 +47,7 @@ export async function localProxy(request: Request, path: string[]) {
   }
 
   let body: Uint8Array | undefined;
+  const maxBytes = imageRoutes.has(route) ? 32 * 1024 * 1024 : MAX_BODY_BYTES;
   if (request.method === "POST") {
     if (request.headers.get("content-type")?.split(";")[0] !== "application/json") {
       return Response.json({ detail: "Use application/json." }, { status: 415 });
@@ -39,9 +61,9 @@ export async function localProxy(request: Request, path: string[]) {
           const { value, done } = await reader.read();
           if (done) break;
           size += value.byteLength;
-          if (size > MAX_BODY_BYTES) {
+          if (size > maxBytes) {
             await reader.cancel();
-            return Response.json({ detail: "Request exceeds 300 KB." }, { status: 413 });
+            return Response.json({ detail: "Request body too large." }, { status: 413 });
           }
           chunks.push(value);
         }
@@ -72,6 +94,16 @@ export async function localProxy(request: Request, path: string[]) {
     return Response.json({
       detail: timeout.aborted ? "The local API timed out." : "Cannot reach the local API. Start make dev and retry.",
     }, { status: timeout.aborted ? 504 : 502 });
+  }
+  if (response.ok && route.endsWith("/batch")) {
+    if (!response.headers.get("content-type")?.startsWith("application/x-ndjson")) {
+      await response.body?.cancel();
+      return Response.json({ detail: "The local API returned an invalid batch stream." }, { status: 502 });
+    }
+    return new Response(response.body, {
+      status: response.status,
+      headers: { "Content-Type": "application/x-ndjson", "Cache-Control": "no-store" },
+    });
   }
   let data: unknown;
   try {

@@ -1,0 +1,81 @@
+.computer-lane { min-width: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.lane-metrics { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--surface-muted) 28%, var(--surface)); }
+.lane-metrics > span { min-width: 0; padding: 15px 16px 16px; border-right: 1px solid var(--border); }
+.lane-metrics > span:last-child { border: 0; }
+.lane-metrics small { display: block; margin-bottom: 7px; color: var(--muted); font-size: 7px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; }
+.lane-metrics b { display: block; color: var(--foreground); font-size: clamp(18px, 2vw, 24px); font-weight: 550; letter-spacing: -.8px; line-height: 1; white-space: nowrap; }
+.computer-viewer { position: relative; aspect-ratio: 16 / 10; background: #ddd; overflow: hidden; }
+.lane-error { color: var(--warning); margin: 0; padding: 9px 13px; background: var(--warning-bg); font-size: 10px; line-height: 1.5; }
+.computer-trace h2 { margin: 0; padding: 12px 14px; font-size: 10px; font-weight: 550; }
+.computer-trace details { border-top: 1px solid var(--border); }
+.computer-trace summary { display: flex; justify-content: space-between; padding: 10px 14px; color: var(--muted); font-size: 9px; cursor: pointer; list-style: none; }
+.computer-trace summary strong { color: var(--foreground); margin-left: 5px; }
+.computer-trace details > div { padding: 0 14px 12px; font-size: 10px; line-height: 1.6; }
+.computer-trace details p { margin: 0 0 6px; }
+.computer-trace code { color: var(--muted); font-size: 8px; }
+.trace-empty { color: var(--subtle); margin: 0; padding: 8px 14px 18px; font-size: 9px; }
+
+.computer-comparison-pane { container-type: inline-size; background: var(--background); }
+.computer-playground .computer-grid { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; gap: 0; align-items: stretch; }
+.computer-playground .computer-lane { min-width: 0; grid-row: 1 / span 3; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; border: 0; border-radius: 0; box-shadow: none; }
+.computer-playground .computer-lane + .computer-lane { border-left: 1px solid var(--border); }
+.computer-playground .lane-metrics { grid-row: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; gap: 0; align-self: stretch; align-items: stretch; }
+.computer-playground .lane-metrics > span { min-width: 0; padding: 16px 12px; display: flex; flex-direction: column; justify-content: center; }
+.computer-playground .lane-metrics small { font-size: 9px; }
+.computer-playground .lane-metrics b { font-size: 11px; font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.computer-playground .computer-viewer { grid-row: 2; min-width: 0; min-height: 0; height: 540px; aspect-ratio: auto; overflow: hidden; border-block: 1px solid var(--border); background-color: var(--surface-muted); background-image: radial-gradient(var(--border-strong) .65px, transparent .65px); background-size: 14px 14px; }
+.computer-playground .computer-trace { grid-row: 3; padding: 12px; }
+.computer-playground .computer-trace h2 { font-size: 11px; }
+.computer-playground .computer-trace summary, .computer-playground .computer-trace code { font-size: 10px; }
+.computer-playground .computer-trace p { font-size: 10px; line-height: 1.7; }
+.computer-task-config { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.computer-task-config > label { margin-top: 6px; font-size: 10px; color: var(--muted); }
+.computer-task-config input, .computer-task-config textarea { width: 100%; min-width: 0; color: var(--foreground); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; font: 11px/1.7 var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace; padding: 8px; }
+.computer-task-config input:focus, .computer-task-config textarea:focus { outline: 2px solid var(--border-strong); outline-offset: 1px; }
+.computer-task-config textarea { min-height: 160px; resize: vertical; }
+.computer-config-note { padding: 12px; margin: 6px 0 0; border: 1px solid var(--border); border-radius: 7px; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.computer-config-note strong { color: var(--foreground); font-weight: 550; }
+.computer-config-note p { margin: 5px 0 0; }
+@container (max-width: 540px) {
+  .computer-playground .computer-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .computer-playground .computer-lane { grid-row: auto; display: block; }
+  .computer-playground .computer-lane + .computer-lane { border-left: 0; border-top: 1px solid var(--border); }
+}
+
+/* Demo Shop: a client-rendered stand-in for the old isolated browser page. */
+.demo-shop { height: 100%; display: flex; flex-direction: column; background: #f5f7fa; color: #172338; font: 13px/1.5 system-ui, sans-serif; }
+.demo-shop.is-locked .shop-page { pointer-events: none; }
+.shop-chrome { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--surface-muted); border-bottom: 1px solid var(--border); }
+.shop-chrome-back { display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 5px; background: transparent; color: var(--foreground); cursor: pointer; }
+.shop-chrome-back:disabled { opacity: .35; cursor: default; }
+.shop-address { flex: 1; display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; background: var(--surface); color: var(--muted); font: 11px var(--font-geist-mono), ui-monospace, monospace; }
+.shop-page { flex: 1; overflow: auto; }
+.shop-header { background: #172338; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.shop-header nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.shop-brand, .shop-nav { border: 0; background: transparent; color: white; font: inherit; cursor: pointer; padding: 6px 10px; border-radius: 6px; }
+.shop-brand { font-size: 18px; font-weight: 800; }
+.shop-nav[aria-current="page"] { background: #34445d; }
+.shop-banner { padding: 6px 16px; background: #e3edf9; text-align: center; font-size: 11px; }
+.shop-main { max-width: 900px; margin: 18px auto; padding: 0 18px 24px; }
+.shop-main h1 { font-size: 22px; margin: 0 0 4px; }
+.shop-main h2 { font-size: 15px; margin: 0 0 6px; }
+.shop-main p { margin: 6px 0 12px; }
+.shop-muted { color: #536178; }
+.shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.shop-card, .shop-panel { background: white; border: 1px solid #d9e0e9; border-radius: 10px; padding: 14px; }
+.shop-art { height: 64px; display: grid; place-items: center; background: #edf2f8; border-radius: 8px; margin-bottom: 10px; }
+.shop-art svg { height: 52px; width: 52px; }
+.shop-price { font-size: 15px; font-weight: 750; }
+.shop-button { border: 0; background: #235ac6; color: white; font: inherit; font-weight: 650; border-radius: 7px; padding: 7px 12px; cursor: pointer; }
+.shop-button:hover { background: #17479f; }
+.shop-button.secondary { background: #e7edf6; color: #172338; }
+.shop-link { border: 0; background: transparent; color: #235ac6; font: inherit; text-decoration: underline; cursor: pointer; }
+.shop-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.shop-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.shop-line { padding: 12px 0; border-bottom: 1px solid #e0e6ef; }
+.shop-total { font-size: 17px; font-weight: 750; }
+.shop-success { border-left: 5px solid #19834b; }
+.shop-badge { background: #e2f3e8; color: #176637; border-radius: 20px; padding: 2px 10px; }
+.shop-notice { background: #e2f3e8; color: #176637; padding: 8px 14px; border-radius: 8px; margin-bottom: 14px; }
+.demo-shop .is-agent-target { outline: 3px solid #e69b17; outline-offset: 3px; box-shadow: 0 0 0 7px rgba(230, 155, 23, .25); transition: outline-color .2s; }
+@container (max-width: 540px) { .shop-grid { grid-template-columns: minmax(0, 1fr); } }

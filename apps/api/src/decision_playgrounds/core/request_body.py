@@ -1,6 +1,14 @@
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+IMAGE_ROUTES = {
+    "/api/image-classifier/classify",
+    "/api/image-classifier/boxes",
+    "/api/extraction/extract",
+    "/api/macro-predictor/classify",
+    "/api/macro-predictor/predict",
+}
+
 
 class BoundedBody:
     """Bound even chunked request bodies before FastAPI parses JSON."""
@@ -14,13 +22,14 @@ class BoundedBody:
             await self.app(scope, receive, send)
             return
         body = bytearray()
+        limit = 32 * 1024 * 1024 if scope["path"] in IMAGE_ROUTES else self.max_bytes
         while True:
             message = await receive()
             if message["type"] == "http.disconnect":
                 return
             body.extend(message.get("body", b""))
-            if len(body) > self.max_bytes:
-                await JSONResponse(status_code=413, content={"detail": "Request exceeds 300 KB."})(
+            if len(body) > limit:
+                await JSONResponse(status_code=413, content={"detail": "Request body too large."})(
                     scope, receive, send
                 )
                 return

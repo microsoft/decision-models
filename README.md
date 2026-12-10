@@ -34,13 +34,31 @@ make doctor
 make dev
 ```
 
-Open **http://127.0.0.1:3005**. The first playground is
-[Query router](playgrounds/query-router/README.md). Editors and default questions
+Open **http://127.0.0.1:3005** to browse **Community Playgrounds**. Each card
+links to the interactive workspace and its source code:
+
+- [Query router](playgrounds/query-router/README.md)
+- [Ticket router](playgrounds/ticket-router/README.md)
+- [Firewall](playgrounds/firewall/README.md)
+- [Code reviewer](playgrounds/code-reviewer/README.md)
+- [Product Onboarding](playgrounds/product-onboarding/README.md)
+- [SQL Search](playgrounds/sql-search/README.md)
+- [Computer use](playgrounds/computer-use/README.md)
+- [Multimodal](playgrounds/image-classifier/README.md), including Food Profiler
+- [Extraction editor preview](playgrounds/extraction/README.md)
+
+Editors and default questions
 work before model configuration; live calls require Azure credentials and
 **Cognitive Services User** access on your Foundry resource. Calls send your
 inputs to that resource and may incur charges. `doctor` checks configuration
 and Azure credentials without making a billable model call; deployment access
 is verified only by a real run.
+
+Multimodal classification and Food Profiler require an image-capable MD1
+deployment. Extraction and bounding boxes retain their editors, but live calls
+are explicitly unavailable because their hosted APIs are private previews.
+No generative model deployment is required. The slide corpus uses original
+synthetic fixtures instead of the hosted user-provided presentation.
 
 `make setup` installs locked dependencies and never overwrites `.env.local`.
 `make dev` starts both loopback-only servers and stops them on Ctrl+C. If ports

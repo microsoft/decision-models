@@ -4,7 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Microsoft Decision Models - Local playgrounds", template: "%s · Microsoft Decision Models" },
+  title: { default: "Community Playgrounds · Microsoft Decision Models", template: "%s · Microsoft Decision Models" },
   description: "Run Microsoft Decision Model playgrounds locally with your own Foundry deployment.",
 };
 

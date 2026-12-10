@@ -1,10 +1,12 @@
 from pathlib import Path
+from typing import Literal
 from urllib.parse import urlsplit
 
 from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parents[5]
+ProviderName = Literal["pi"]
 
 
 class Settings(BaseSettings):
@@ -15,6 +17,7 @@ class Settings(BaseSettings):
     provider_timeout_seconds: float = Field(default=60, ge=1, le=120)
     web_port: int = Field(default=3005, ge=1024, le=65535)
     api_port: int = Field(default=8000, ge=1024, le=65535)
+    local_data_dir: Path = ROOT / ".local"
 
     @field_validator("foundry_endpoint", "foundry_deployment")
     @classmethod

@@ -55,3 +55,22 @@ it("supports configured ports and rejects malformed backend responses", async ()
   expect(response.status).toBe(502);
   expect(fetch.mock.calls[0][0]).toBe("http://127.0.0.1:8306/api/classifier/classify");
 });
+
+it("streams admitted batch results without buffering as JSON", async () => {
+  const events = '{"type":"result","id":"one","error":"Configure Foundry."}\n{"type":"done"}\n';
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(events, {
+    headers: { "Content-Type": "application/x-ndjson" },
+  })));
+  const response = await localProxy(request(), ["code-reviewer", "batch"]);
+  expect(response.headers.get("content-type")).toBe("application/x-ndjson");
+  expect(await response.text()).toBe(events);
+});
+
+it("allows larger image input without increasing text-route limits", async () => {
+  const fetch = vi.fn().mockResolvedValue(Response.json({ results: [] }));
+  vi.stubGlobal("fetch", fetch);
+  const body = JSON.stringify({ image: "x".repeat(300001) });
+  expect((await localProxy(request({}, body), ["image-classifier", "classify"])).status).toBe(200);
+  expect((await localProxy(request({}, body), ["firewall", "evaluate"])).status).toBe(413);
+  expect(fetch).toHaveBeenCalledOnce();
+});

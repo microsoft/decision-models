@@ -1,0 +1,13 @@
+{
+  "id": "code-reviewer",
+  "title": "Code reviewer",
+  "description": "Classify correctness, security, reliability, and maintainability risks in code.",
+  "href": "/demos/code-reviewer",
+  "category": "Data Labeling",
+  "releaseStage": "GA",
+  "capabilities": ["text", "noul", "batch"],
+  "source": "playgrounds/code-reviewer",
+  "frontend": "apps/web/src/components/decision-labs/decision-lab.tsx",
+  "backend": "apps/api/src/decision_playgrounds/playgrounds/decision_labs",
+  "tests": ["apps/api/tests/test_decision_labs.py", "apps/web/src/components/decision-labs/decision-lab.test.tsx"]
+}
