@@ -45,7 +45,6 @@ links to the interactive workspace and its source code:
 - [SQL Search](playgrounds/sql-search/README.md)
 - [Computer use](playgrounds/computer-use/README.md)
 - [Multimodal](playgrounds/image-classifier/README.md), including Food Profiler
-- [Extraction editor preview](playgrounds/extraction/README.md)
 
 Editors and default questions
 work before model configuration; live calls require Azure credentials and
@@ -55,9 +54,7 @@ and Azure credentials without making a billable model call; deployment access
 is verified only by a real run.
 
 Multimodal classification and Food Profiler require an image-capable MD1
-deployment. Extraction and bounding boxes retain their editors, but live calls
-are explicitly unavailable because their hosted APIs are private previews.
-No generative model deployment is required. The slide corpus uses original
+deployment. No generative model deployment is required. The slide corpus uses original
 synthetic fixtures instead of the hosted user-provided presentation.
 
 `make setup` installs locked dependencies and never overwrites `.env.local`.

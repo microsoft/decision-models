@@ -16,10 +16,9 @@ it("keeps every playground and its public source navigable from the card collect
   }
 });
 
-it("discloses editor-only previews and keeps local setup accessible from the hero", () => {
+it("omits the removed Extraction playground and keeps local setup accessible from the hero", () => {
   render(<Home />);
-  const extraction = screen.getByRole("article", { name: "Extraction" });
-  expect(within(extraction).getByText("Editor only")).toBeInTheDocument();
+  expect(screen.queryByRole("article", { name: "Extraction" })).not.toBeInTheDocument();
   const setupLink = screen.getByRole("link", { name: /Get started locally/ });
   expect(setupLink).toHaveAttribute("href", "#setup");
   expect(screen.getByRole("region", { name: "Local setup" })).toHaveAttribute("id", "setup");

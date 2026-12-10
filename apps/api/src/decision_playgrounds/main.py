@@ -15,7 +15,6 @@ from decision_playgrounds.playgrounds.classifier.router import router as classif
 from decision_playgrounds.playgrounds.computer_use.router import router as computer_router
 from decision_playgrounds.playgrounds.decision_labs.batch import LocalBatches
 from decision_playgrounds.playgrounds.decision_labs.router import router as decision_router
-from decision_playgrounds.playgrounds.extraction.router import router as extraction_router
 from decision_playgrounds.playgrounds.image_classifier.router import router as image_router
 from decision_playgrounds.playgrounds.sql_search.router import router as sql_router
 from decision_playgrounds.playgrounds.sql_search.service import SQLSearch
@@ -94,7 +93,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(computer_router, prefix="/api")
     app.include_router(sql_router, prefix="/api")
     app.include_router(image_router, prefix="/api")
-    app.include_router(extraction_router, prefix="/api")
     return app
 
 

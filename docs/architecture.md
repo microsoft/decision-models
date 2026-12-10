@@ -32,9 +32,7 @@ authentication, quotas, telemetry, and curated route registration around it.
 Do not add those hosting services to this local application.
 
 The catalog explicitly registers Query router, four decision labs, SQL Search,
-Computer use, Multimodal (including Food Profiler), and the Extraction editor.
-Private Extraction and bounding-box preview transports are not included:
-those editors show their limitation and live calls return `501 preview_unavailable`.
+Computer use, and Multimodal (including Food Profiler).
 All supported inference uses the same developer-configured Foundry adapter.
 
 Decision-lab batches persist admission and item results in an ignored local

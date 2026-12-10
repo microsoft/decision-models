@@ -1,11 +1,11 @@
 {
   "id": "image-classifier",
   "title": "Multimodal",
-  "description": "Classify garments, inspect slide quality, and profile food with image-aware decisions. Bounding boxes are editor-only.",
+  "description": "Classify garments, inspect slide quality, and profile food with image-aware decisions.",
   "href": "/demos/image-classifier",
   "category": "Data Labeling",
   "releaseStage": "GA",
-  "capabilities": ["images", "choice", "noul", "score", "multimodal-deployment", "boxes-editor-only"],
+  "capabilities": ["images", "choice", "noul", "score", "multimodal-deployment"],
   "source": "playgrounds/image-classifier",
   "frontend": "apps/web/src/components/image-classifier/image-classifier-lab.tsx",
   "backend": "apps/api/src/decision_playgrounds/playgrounds/image_classifier",

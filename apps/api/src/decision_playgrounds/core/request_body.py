@@ -3,8 +3,6 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 IMAGE_ROUTES = {
     "/api/image-classifier/classify",
-    "/api/image-classifier/boxes",
-    "/api/extraction/extract",
     "/api/macro-predictor/classify",
     "/api/macro-predictor/predict",
 }

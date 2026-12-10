@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Database, FileScan, GitPullRequest, Images, ListFilter, MonitorUp, ScanSearch, ShieldCheck, SlidersHorizontal } from "lucide-react";
+import { Database, GitPullRequest, Images, ListFilter, MonitorUp, ScanSearch, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import queryRouter from "../../../../playgrounds/query-router/playground.json";
 import ticketRouter from "../../../../playgrounds/ticket-router/playground.json";
 import firewall from "../../../../playgrounds/firewall/playground.json";
@@ -8,7 +8,6 @@ import onboarding from "../../../../playgrounds/product-onboarding/playground.js
 import sqlSearch from "../../../../playgrounds/sql-search/playground.json";
 import computerUse from "../../../../playgrounds/computer-use/playground.json";
 import multimodal from "../../../../playgrounds/image-classifier/playground.json";
-import extraction from "../../../../playgrounds/extraction/playground.json";
 
 const manifestSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
@@ -33,7 +32,6 @@ export const demos = [
   { ...manifestSchema.parse(sqlSearch), icon: Database },
   { ...manifestSchema.parse(computerUse), icon: MonitorUp },
   { ...manifestSchema.parse(multimodal), icon: Images },
-  { ...manifestSchema.parse(extraction), icon: FileScan },
 ];
 export const publicRepository = "https://github.com/microsoft/decision-models";
 export const quickstartUrl = `${publicRepository}#local-playgrounds`;

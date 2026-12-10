@@ -99,10 +99,8 @@ it("preserves editable dimensions and local use-case switching", async () => {
   fireEvent.click(screen.getByRole("button", { name: "Remove new-question-6" }));
   expect(screen.queryByDisplayValue("new-question-6")).not.toBeInTheDocument();
   fireEvent.keyDown(screen.getByRole("combobox", { name: "Use case" }), { key: "ArrowDown" });
-  fireEvent.click(await screen.findByRole("option", { name: "Bounding boxes" }));
-  expect(screen.getByLabelText("Feature status: Preview")).toBeInTheDocument();
-  expect(screen.queryByLabelText("Feature status: GA")).not.toBeInTheDocument();
-  fireEvent.keyDown(screen.getByRole("combobox", { name: "Use case" }), { key: "ArrowDown" });
+  expect(await screen.findByRole("option", { name: "Food profiling" })).toBeInTheDocument();
+  expect(screen.queryByRole("option", { name: "Bounding boxes" })).not.toBeInTheDocument();
   fireEvent.click(await screen.findByRole("option", { name: "Garment classification" }));
   expect(screen.getAllByLabelText(/^Question \d+ ID$/)).toHaveLength(1);
   expect(screen.getByRole("region", { name: "Fashion-MNIST" })).toBeInTheDocument();

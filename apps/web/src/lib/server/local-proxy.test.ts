@@ -25,6 +25,8 @@ it("blocks cross-origin, wrong host, non-JSON, large and unknown requests before
   expect((await localProxy(request({ "Content-Type": "text/plain" }), ["classifier", "classify"])).status).toBe(415);
   expect((await localProxy(request({}, "x".repeat(300001)), ["classifier", "classify"])).status).toBe(413);
   expect((await localProxy(request(), ["admin"])).status).toBe(404);
+  expect((await localProxy(request(), ["extraction", "extract"])).status).toBe(404);
+  expect((await localProxy(request(), ["image-classifier", "boxes"])).status).toBe(404);
   expect(fetch).not.toHaveBeenCalled();
 });
 

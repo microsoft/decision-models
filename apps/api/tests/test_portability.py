@@ -84,7 +84,7 @@ def test_failed_or_interrupted_batch_is_never_redispatched(interrupted):
         app.state.system_one.ask.assert_awaited_once()
 
 
-def test_private_previews_fail_explicitly_without_dispatching_foundry():
+def test_removed_previews_are_not_exposed_or_dispatched_to_foundry():
     app = create_app(Settings(_env_file=None))
     with TestClient(app, base_url=BASE) as client:
         app.state.system_one.ask = AsyncMock()
@@ -101,9 +101,10 @@ def test_private_previews_fail_explicitly_without_dispatching_foundry():
             ),
         ]:
             response = client.post(f"/api/{route}", json=payload)
-            assert response.status_code == 501
-            assert response.json()["code"] == "preview_unavailable"
-            assert "private preview" in response.json()["detail"]
+            assert response.status_code == 404
+        paths = client.get("/openapi.json").json()["paths"]
+        assert "/api/extraction/extract" not in paths
+        assert "/api/image-classifier/boxes" not in paths
         app.state.system_one.ask.assert_not_awaited()
 
 

@@ -5,7 +5,6 @@ from fastapi import APIRouter, Request
 from decision_playgrounds.core.foundry import Foundry
 from decision_playgrounds.core.spec import parse_numeric_answer, question_dict
 from decision_playgrounds.playgrounds.classifier.router import parse_choice
-from decision_playgrounds.playgrounds.image_classifier.boxes import router as box_router
 from decision_playgrounds.playgrounds.image_classifier.questions import (
     DEFAULT_CRITERIA,
     STATES,
@@ -77,4 +76,3 @@ async def classify(payload: ImageClassifyRequest, request: Request) -> ImageClas
 
 
 router.include_router(food_router)
-router.include_router(box_router)

@@ -3,7 +3,7 @@ import { z } from "zod";
 const portSchema = z.coerce.number().int().min(1024).max(65535);
 const MAX_BODY_BYTES = 300_000;
 const imageRoutes = new Set([
-  "image-classifier/classify", "image-classifier/boxes", "extraction/extract",
+  "image-classifier/classify",
   "macro-predictor/classify", "macro-predictor/predict",
 ]);
 
@@ -18,8 +18,6 @@ const routes = new Map([
   ["sql-search/query", "POST"],
   ["sql-search/cancel", "POST"],
   ["image-classifier/classify", "POST"],
-  ["image-classifier/boxes", "POST"],
-  ["extraction/extract", "POST"],
   ["macro-predictor/profile", "GET"],
   ["macro-predictor/sample", "POST"],
   ["macro-predictor/reference", "POST"],

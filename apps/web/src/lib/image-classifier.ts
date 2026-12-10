@@ -152,7 +152,7 @@ export const classificationOptionSchema = z.object({
 });
 export const classificationCriterionSchema = specFieldSchema.safeExtend({
   name: z.string().trim().min(1).max(60).optional(),
-}).refine(field => field.type !== "box", "Use the bounding-box endpoint for Box questions.");
+}).refine(field => field.type !== "box", "Box questions are not supported by this playground.");
 export const classificationCriteriaSchema = z.array(classificationCriterionSchema).min(1).max(8).refine(
   fields => new Set(fields.map(field => field.id)).size === fields.length,
   "Question IDs must be unique.",

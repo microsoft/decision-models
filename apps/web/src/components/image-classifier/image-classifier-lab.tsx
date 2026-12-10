@@ -9,7 +9,6 @@ import { Playground, PlaygroundPanels, PlaygroundPaneHeader } from "@/components
 import { Select } from "@/components/ui/select";
 import { SpecEditor } from "@/components/system-one/spec-editor";
 import { FoodProfilerLab } from "@/components/macro-predictor/macro-predictor-lab";
-import { BoundingBoxLab } from "./bounding-box-lab";
 import { CorpusPane, ImageCorpus } from "./image-corpus";
 import { sameSpec, specQuestions } from "@/lib/system-one-spec";
 import { piCallLatency, request } from "@/lib/backend";
@@ -46,7 +45,7 @@ type LaneResult = ImageCallResponse & { latencyMs: number | undefined; costUsd: 
 type Results = { left: LaneResult | null; right: LaneResult | null };
 type LaneKey = keyof Results;
 type LaneState<T> = Record<LaneKey, T>;
-type MultimodalUseCase = ImageTask | "food" | "bounding-boxes";
+type MultimodalUseCase = ImageTask | "food";
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 const EMPTY_RESULTS: Results = { left: null, right: null };
@@ -56,7 +55,6 @@ const USE_CASE_OPTIONS = [
   { value: "fashion", label: "Garment classification" },
   { value: "slide-quality", label: "Presentation slide quality" },
   { value: "food", label: "Food profiling" },
-  { value: "bounding-boxes", label: "Bounding boxes" },
 ];
 const FIRST_SLIDE_VARIANT = slideDecks[0].slides[0].variants[0];
 
@@ -79,7 +77,7 @@ export function ImageClassifierLab({ initialUseCase = "slide-quality" }: {
   initialUseCase?: MultimodalUseCase;
 }) {
   const [useCase, setUseCase] = useState<MultimodalUseCase>(initialUseCase);
-  const task = useCase === "food" || useCase === "bounding-boxes" ? "slide-quality" : useCase;
+  const task = useCase === "food" ? "slide-quality" : useCase;
   const [criteriaByTask, setCriteriaByTask] = useState<Record<ImageTask, ClassificationCriterion[]>>({
     fashion: cloneCriteria(defaultCriteria.fashion),
     "slide-quality": cloneCriteria(defaultCriteria["slide-quality"]),
@@ -171,7 +169,7 @@ export function ImageClassifierLab({ initialUseCase = "slide-quality" }: {
   function chooseUseCase(nextUseCase: MultimodalUseCase) {
     setUseCase(nextUseCase);
     setSpecValid(true);
-    if (nextUseCase !== "food" && nextUseCase !== "bounding-boxes") setSelection(initialSelection(nextUseCase));
+    if (nextUseCase !== "food") setSelection(initialSelection(nextUseCase));
     const url = new URL(window.location.href);
     url.searchParams.set("useCase", nextUseCase);
     window.history.replaceState(window.history.state, "", url);
@@ -222,7 +220,6 @@ export function ImageClassifierLab({ initialUseCase = "slide-quality" }: {
   }
 
   if (useCase === "food") return <FoodProfilerLab corpusSelector={renderUseCaseSelector} />;
-  if (useCase === "bounding-boxes") return <BoundingBoxLab corpusSelector={renderUseCaseSelector} />;
 
   return (
     <Playground className="image-playground" label="Image classifier" title="Multimodal" subtitle="Classification playground"

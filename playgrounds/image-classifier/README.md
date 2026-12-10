@@ -17,10 +17,6 @@ a text-only deployment is insufficient. Upload PNG, JPEG, or WebP images, or use
   [sample provenance and hashes](../../apps/api/src/decision_playgrounds/playgrounds/macro_predictor/data/benchmarks.json).
   Cropped sample PNGs and generated thumbnails are derived from that dataset.
   This is not medical advice, allergy certification, or measured nutrition.
-- Bounding boxes: the editor and original fictional illustrations are included,
-  but live localization requires an unavailable private preview API. Calls
-  return `501 preview_unavailable`; there is no fabricated result or private
-  endpoint configuration.
 
 [UI](../../apps/web/src/components/image-classifier),
 [classification API](../../apps/api/src/decision_playgrounds/playgrounds/image_classifier),

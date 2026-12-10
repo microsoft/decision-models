@@ -7,6 +7,6 @@ export default async function ImageClassifierPage({ searchParams }: {
   searchParams: Promise<{ useCase?: string | string[] }>;
 }) {
   const { useCase } = await searchParams;
-  const initialUseCase = useCase === "food" || useCase === "fashion" || useCase === "bounding-boxes" ? useCase : "slide-quality";
+  const initialUseCase = useCase === "food" || useCase === "fashion" ? useCase : "slide-quality";
   return <ImageClassifierLab initialUseCase={initialUseCase} />;
 }
