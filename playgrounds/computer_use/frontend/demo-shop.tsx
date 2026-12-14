@@ -28,6 +28,7 @@ export function DemoShop({ state, onActivate, onBack, canGoBack = false, highlig
   const path = state.path.replace(/\/$/, "") || "/";
   const control = (target: string, label: ReactNode, options: { className?: string; ariaLabel?: string; current?: boolean } = {}) => (
     <button type="button" data-target={target} aria-label={options.ariaLabel}
+      disabled={!interactive}
       aria-current={options.current ? "page" : undefined}
       className={`${options.className ?? "shop-button"}${highlight === target ? " is-agent-target" : ""}`}
       onClick={() => onActivate(target)}>{label}</button>

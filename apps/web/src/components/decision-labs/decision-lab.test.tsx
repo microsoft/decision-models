@@ -180,8 +180,10 @@ describe("DecisionLab code review batches", () => {
 });
 
 describe("DecisionLab product onboarding", () => {
-  it("advances one MD1 onboarding session and reveals cumulative stats after completion", async () => {
-    const pending: Array<(value: unknown) => void> = [];
+  it.each(["complete", "early-complete", "unresolved"] as const)(
+    "follows the onboarding policy when the outcome is %s",
+    async outcome => {
+    const pending: Array<(action: string) => void> = [];
     requestMock.mockImplementation((path: string, init?: RequestInit) => {
       if (path === "product-onboarding/profile") {
         return Promise.resolve({
@@ -247,7 +249,7 @@ describe("DecisionLab product onboarding", () => {
       }
       const body = JSON.parse(String(init?.body)) as { provider: "pi" | "jev" };
       return new Promise(resolve => {
-        pending.push(value => resolve(value ?? {
+        pending.push(action => resolve({
           provider: body.provider,
           answers: {
             next_question: {
@@ -273,9 +275,9 @@ describe("DecisionLab product onboarding", () => {
                 explorer: 0.1,
               },
             },
-            complete: { type: "noul", value: 0.2 },
+            complete: { type: "noul", value: action.startsWith("Personalize") ? 0.9 : 0.2 },
           },
-          decision: { action: "Ask goal", basis: "More information is needed." },
+          decision: { action, basis: "Fixture policy decision." },
           usage: { input_tokens: 10 },
           pi_elapsed_ms: 120,
         }));
@@ -297,7 +299,16 @@ describe("DecisionLab product onboarding", () => {
     expect(within(leftLane).getByRole("button", {
       name: "Independent creator or artist",
     })).toHaveAttribute("aria-pressed", "true");
-    pending[0](undefined);
+    pending[0](outcome === "early-complete" ? "Personalize for creator" : "Ask goal");
+
+    if (outcome === "early-complete") {
+      expect(await within(leftLane).findByText("Onboarding complete")).toBeInTheDocument();
+      expect(within(leftLane).getByText("Personalize for creator")).toBeInTheDocument();
+      expect(within(leftLane).queryByRole("button", { name: "Build an audience for my work" })).not.toBeInTheDocument();
+      expect(within(leftLane).getByText("Calls").nextElementSibling).toHaveTextContent("1");
+      expect(requestMock).toHaveBeenCalledTimes(2);
+      return;
+    }
 
     expect(await within(leftLane).findByRole("button", {
       name: "Build an audience for my work",
@@ -307,12 +318,20 @@ describe("DecisionLab product onboarding", () => {
       name: "Build an audience for my work",
     }));
     await waitFor(() => expect(requestMock).toHaveBeenCalledTimes(3));
-    pending[1](undefined);
+    pending[1](outcome === "complete" ? "Personalize for creator" : "Ask goal");
 
-    expect(await within(leftLane).findByText("Onboarding complete")).toBeInTheDocument();
+    expect(await within(leftLane).findByText(
+      outcome === "complete" ? "Onboarding complete" : "Onboarding unresolved",
+    )).toBeInTheDocument();
+    expect(within(leftLane).getByText(outcome === "complete" ? "Personalize for creator" : "Ask goal")).toBeInTheDocument();
+    expect(within(leftLane).getByText("Fixture policy decision.")).toBeInTheDocument();
     expect(within(leftLane).getByText("Calls").nextElementSibling).toHaveTextContent("2");
     expect(within(leftLane).getByText("Total Pi call time").nextElementSibling).toHaveTextContent("240 ms");
-    expect(screen.getAllByText("Onboarding complete")).toHaveLength(1);
+    if (outcome === "unresolved") {
+      expect(screen.queryByText("Onboarding complete")).not.toBeInTheDocument();
+      expect(within(leftLane).getByRole("status")).toHaveTextContent("unanswered approved question");
+      expect(screen.getByRole("button", { name: "Run" })).toBeEnabled();
+    }
     expect(screen.queryByText("Customer scenarios")).not.toBeInTheDocument();
   });
 });

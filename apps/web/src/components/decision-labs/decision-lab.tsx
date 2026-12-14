@@ -538,13 +538,16 @@ export function DecisionLab({ id }: { id: DecisionLabId }) {
                 {(["left"] as const).map((laneKey) => {
                   const form = onboardingForms[laneKey];
                   const answers = onboardingAnswersByLane[laneKey];
-                  const onboardingQuestion = form.find(
+                  const lane = lanes[laneKey];
+                  const onboardingComplete = lane.status === "complete"
+                    && lane.result?.decision.action.startsWith("Personalize for ") === true;
+                  const onboardingQuestion = onboardingComplete ? null : form.find(
                     question => question.id === onboardingQuestionIds[laneKey],
                   ) ?? null;
-                  const onboardingComplete = form.length > 0
-                    && onboardingAnsweredCounts[laneKey] === form.length
-                    && onboardingQuestionIds[laneKey] === null
-                    && lanes[laneKey].status === "complete";
+                  const onboardingUnresolved = !onboardingComplete
+                    && onboardingQuestion === null
+                    && lane.status === "complete"
+                    && Boolean(lane.result);
                   return (
                   <DecisionLane
                     key={laneKey}
@@ -558,6 +561,7 @@ export function DecisionLab({ id }: { id: DecisionLabId }) {
                         ? answers[onboardingQuestion.id]
                         : undefined,
                       complete: onboardingComplete,
+                      unresolved: onboardingUnresolved,
                       disabled: lanes[laneKey].status === "running" || !specValid,
                       onAnswer: answer => {
                         if (onboardingQuestion) {
@@ -704,23 +708,25 @@ function DecisionLane({
     question: OnboardingQuestion | null;
     answer?: string;
     complete: boolean;
+    unresolved: boolean;
     disabled: boolean;
     onAnswer: (answer: string) => void;
   };
 }) {
+  const showResult = !onboarding || onboarding.complete || onboarding.unresolved;
   return (
     <article className={`decision-lane ${lane.status}`}>
-      {(!onboarding || onboarding.complete || lane.status === "running") && <header>
+      {(showResult || lane.status === "running") && <header>
         <div className="decision-lane-heading">
           <span className="decision-lane-icon decision">
             <Zap size={14} />
           </span>
-          <h3>{onboarding ? (onboarding.complete ? "Your starting experience" : "Next question") : id === "code-reviewer" ? "Review findings" : id === "ticket-router" ? "Routing decision" : "Safety decision"}</h3>
+          <h3>{onboarding ? (onboarding.complete ? "Your starting experience" : onboarding.unresolved ? "Decision needs review" : "Next question") : id === "code-reviewer" ? "Review findings" : id === "ticket-router" ? "Routing decision" : "Safety decision"}</h3>
         </div>
         <span>
           {lane.status === "running"
             ? "Deciding…"
-            : onboarding ? (onboarding.complete ? "Complete" : "In progress")
+            : onboarding ? (onboarding.complete ? "Complete" : onboarding.unresolved ? "Unresolved" : "In progress")
               : formatTime(lane.elapsedMs)}
         </span>
       </header>}
@@ -730,11 +736,12 @@ function DecisionLane({
           question={onboarding.question}
           answer={onboarding.answer}
           complete={onboarding.complete}
+          unresolved={onboarding.unresolved}
           disabled={onboarding.disabled}
           onAnswer={onboarding.onAnswer}
         />
       )}
-      {(!onboarding || onboarding.complete) && (
+      {showResult && (
         <div className="decision-lane-metrics">
           <span>
             <small>Calls</small>
@@ -761,10 +768,12 @@ function DecisionLane({
       )}
       {lane.error && <div className="decision-error" role="alert">{lane.error}</div>}
       {lane.batch && <ReviewBatchResults results={lane.batch} />}
-      {lane.result && (!onboarding || onboarding.complete) && (
+      {lane.result && showResult && (
         <>
           <div className="decision-outcome">
-            <CheckCircle2 size={18} aria-hidden="true" />
+            {onboarding?.unresolved
+              ? <ShieldAlert size={18} aria-hidden="true" />
+              : <CheckCircle2 size={18} aria-hidden="true" />}
             <strong>{lane.result.decision.action}</strong>
           </div>
           <p className="decision-basis">{lane.result.decision.basis}</p>
@@ -800,6 +809,7 @@ function OnboardingForm({
   question,
   answer,
   complete,
+  unresolved,
   disabled,
   onAnswer,
 }: {
@@ -807,14 +817,16 @@ function OnboardingForm({
   question: OnboardingQuestion | null;
   answer?: string;
   complete: boolean;
+  unresolved: boolean;
   disabled: boolean;
   onAnswer: (answer: string) => void;
 }) {
   if (!question) {
     return (
-      <div className="onboarding-form complete">
-        <CheckCircle2 size={22} aria-hidden="true" />
-        <strong>{complete ? "Onboarding complete" : "Run to continue"}</strong>
+      <div className={`onboarding-form${complete ? " complete" : ""}`}>
+        {complete && <CheckCircle2 size={22} aria-hidden="true" />}
+        <strong>{complete ? "Onboarding complete" : unresolved ? "Onboarding unresolved" : "Run to continue"}</strong>
+        {unresolved && <p role="status">The policy still needs more evidence but did not select an unanswered approved question. Review the decision, edit the questions, and rerun or reset.</p>}
       </div>
     );
   }
@@ -1016,26 +1028,12 @@ function nextOnboardingQuestion(
   state: Record<string, unknown>,
   lane: LaneState,
 ): string | null {
+  const action = lane.result?.decision.action;
+  if (!action?.startsWith("Ask ")) return null;
+  const requested = action.slice("Ask ".length);
   const answers = onboardingAnswers(state);
-  const unanswered = new Set(
-    onboardingForm(state)
-      .map(question => question.id)
-      .filter(questionId => !(questionId in answers)),
-  );
-  if (!unanswered.size) return null;
-
-  const scores = new Map<string, number>();
-  const answer = lane.result?.answers.next_question;
-  if (answer?.probabilities) {
-    for (const [questionId, probability] of Object.entries(answer.probabilities)) {
-      if (unanswered.has(questionId)) {
-        scores.set(questionId, probability);
-      }
-    }
-  } else if (typeof answer?.value === "string" && unanswered.has(answer.value)) {
-    scores.set(answer.value, 1);
-  }
-  return [...scores.entries()].sort((left, right) => right[1] - left[1])[0]?.[0] ?? null;
+  return onboardingForm(state).some(question => question.id === requested)
+    && !(requested in answers) ? requested : null;
 }
 
 function formatAnswer(answer: DecisionLabResult["answers"][string]) {

@@ -13,6 +13,8 @@ Uses your text-capable MD1 deployment; no generation model or browser service
 is required. Each step selects evidence and then an action, with code-owned
 confidence, target suitability, and satisfaction gates. Stop cancels in-flight
 work; calls already sent may still incur usage. Estimated prices are illustrative.
+Manual shop controls are disabled for both pointer and keyboard input during a
+run; stopping the agent restores manual control.
 
 See [contributing](../../CONTRIBUTING.md) and
 [Hillclimb MD1](../../.github/skills/hillclimb-md1/SKILL.md).

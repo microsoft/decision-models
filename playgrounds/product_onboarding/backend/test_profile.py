@@ -29,3 +29,24 @@ def test_product_onboarding_exposes_one_approved_interactive_form():
         "community",
         "explorer",
     }
+
+
+def test_onboarding_policy_requires_confidence_in_the_selected_path():
+    decision = PROFILES["product-onboarding"].policy(
+        {},
+        {
+            "complete": {"value": 0.9},
+            "onboarding_path": {
+                "value": "creator",
+                "probabilities": {
+                    "creator": 0.1,
+                    "professional": 0.8,
+                    "community": 0.05,
+                    "explorer": 0.05,
+                },
+            },
+            "next_question": {"value": "goal", "probabilities": {"goal": 1.0}},
+        },
+    )
+    assert decision["action"] == "Ask goal"
+    assert "onboarding-path confidence 10%" in decision["basis"]

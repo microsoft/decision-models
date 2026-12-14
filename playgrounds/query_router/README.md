@@ -19,6 +19,10 @@ add/remove queries, or switch the questions editor to JSON. The application-boun
 label sets and Choice types remain fixed. The UI sends one query at a time,
 combining both questions into each call. Questions load without credentials;
 unconfigured live runs return setup guidance instead of simulated answers.
+Breadth labels 0 through 9 are exact counts; label `10` means **10 or more**
+and is displayed as `10+`. Disconnecting cancels in-flight classification and
+stops later queries from dispatching; calls already sent may still incur usage.
+The latency metric averages completed queries, including after a partial failure.
 
 ## Implementation
 

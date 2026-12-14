@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Request
 
 from decision_playgrounds.core.answers import parse_choice
+from decision_playgrounds.core.cancellation import run_until_disconnect
 from decision_playgrounds.core.foundry import Foundry
 from playgrounds.query_router.backend.questions import DEFAULT_QUESTIONS
 from playgrounds.query_router.backend.schemas import (
@@ -20,7 +21,14 @@ def prompts() -> PromptSet:
 
 @router.post("/classify", response_model=ClassifyResponse)
 async def classify(payload: ClassifyRequest, request: Request) -> ClassifyResponse:
-    system_one: Foundry = request.app.state.system_one
+    return await run_until_disconnect(
+        request,
+        _classify(payload, request.app.state.system_one),
+        message="The query classification was cancelled.",
+    )
+
+
+async def _classify(payload: ClassifyRequest, system_one: Foundry) -> ClassifyResponse:
     questions = payload.prompts.model_dump()
 
     async def classify_one(index: int, query: str) -> tuple[Classification, dict]:

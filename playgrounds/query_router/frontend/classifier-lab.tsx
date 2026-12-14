@@ -107,6 +107,8 @@ export function ClassifierLab() {
     invalidateRun();
   }
 
+  const latency = elapsed === null ? null : averageQueryLatency(elapsed, results.length);
+
   return (
     <Playground className="classifier-playground" label="Query router playground" title="Query router" subtitle="Typed MD1 labels"
       status={<><span><span className="status-dot" />{running ? "Classifying queries" : "Query workspace"}</span><span>2 Choice questions<span className="playground-status-divider">/</span>{queries.length} queries</span></>}
@@ -141,7 +143,7 @@ export function ClassifierLab() {
           </header>
           <div className="playground-scroll">
             {error && defaultSpec && <div className="classifier-error" role="alert">{error}</div>}
-            <div className="metric-row"><div className="metric-card"><span><Clock3 size={15} />{primaryModelName} / query</span><strong>{running ? `${results.length}/${queries.length}` : elapsed === null ? "—" : milliseconds(averageQueryLatency(elapsed, queries.length) ?? 0)}</strong></div></div>
+            <div className="metric-row"><div className="metric-card"><span><Clock3 size={15} />{primaryModelName} / query</span><strong>{running ? `${results.length}/${queries.length}` : latency === null ? "—" : milliseconds(latency)}</strong></div></div>
             <form className="query-add" onSubmit={addQuery}>
               <Plus size={15} /><input aria-label="Add a test query" value={newQuery} onChange={event => setNewQuery(event.target.value)} placeholder="Add another test query…" disabled={running || queries.length >= 24} maxLength={4000} />
               <button disabled={running || !newQuery.trim() || queries.length >= 24}>Add query</button>
@@ -154,7 +156,7 @@ export function ClassifierLab() {
                   <div className="query-index">{String(index + 1).padStart(2, "0")}</div>
                   <div className="query-copy"><p>{query}</p></div>
                   <span className="label-group system-one" aria-label={`${primaryModelName.toUpperCase()} labels`}>
-                    {result && <><em className="requirement-label">{result.requirement.label}</em><em className="breadth-label">Breadth {result.breadth.label}</em></>}
+                    {result && <><em className="requirement-label">{result.requirement.label}</em><em className="breadth-label">Breadth {result.breadth.label === "10" ? "10+" : result.breadth.label}</em></>}
                     {activeRow === index && <em className="label-loading">Classifying…</em>}
                   </span>
                   <div className="query-row-actions"><button aria-label={`Remove query ${index + 1}`} disabled={running || queries.length === 1} onClick={() => { setQueries(previous => previous.filter((_, item) => item !== index)); invalidateRun(); }}><Trash2 size={13} /></button></div>

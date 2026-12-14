@@ -90,3 +90,20 @@ it("shows the Typed Questions editor with the browser control questions, locked 
   fireEvent.click(screen.getByRole("button", { name: "Stop" }));
   expect(screen.getAllByText("Stopped").length).toBeGreaterThan(0);
 });
+
+it("locks every manual shop control during a run and restores them on stop", async () => {
+  vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>(() => {})));
+  render(<ComputerUseLab stepDelayMs={0} />);
+  const add = shop().getByRole("button", { name: "Add Trail Backpack to cart" });
+  add.focus();
+  fireEvent.click(screen.getByRole("button", { name: "Run" }));
+  await waitFor(() => expect(add).toBeDisabled());
+  for (const control of shop().getAllByRole("button")) expect(control).toBeDisabled();
+  fireEvent.click(add);
+  expect(shop().getByRole("button", { name: "Cart (0)" })).toBeInTheDocument();
+  expect(shop().queryByRole("status")).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Stop" }));
+  expect(add).toBeEnabled();
+  fireEvent.click(add);
+  expect(shop().getByRole("button", { name: "Cart (1)" })).toBeInTheDocument();
+});

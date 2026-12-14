@@ -44,7 +44,9 @@ REQUIREMENT_INSTRUCTIONS = (
 
 BREADTH_INSTRUCTIONS = (
     "Count the evidence that must be retrieved beyond the information already provided in the "
-    "conversation. Return places x things as ONE non-negative integer. This is an estimate of "
+    "conversation. Compute places x things, then return ONE integer label: 0 through 9 for an "
+    "exact breadth in that range, or 10 for any breadth of 10 or more. Label 10 is the overflow "
+    "bucket; never return a label above 10. This is an estimate of "
     "evidence breadth, not a literal tool-call count. Do not choose a harness or apply a routing "
     "threshold. Breadth never changes complexity. Rate complexity from part 2 alone: a single "
     "lookup is still simple when the task is simple, such as translating a linked page or finding "
@@ -78,13 +80,15 @@ BREADTH_INSTRUCTIONS = (
     "(web), things 1 (the current rate) -> breadth 1. - Search calendar and files for attendees, "
     "agenda, pre-reads and prior actions -> places 2 (calendar, files), things 4 -> breadth 8. - "
     "Retrieve the last 8 reports, comparing 4 metric areas in each -> places 1 (files), things 8 x "
-    "4 = 32 -> breadth 32. - Across the last 4 meetings, what risks kept recurring and what is "
+    "4 = 32 -> breadth 32 -> label 10. - Across the last 4 meetings, what risks kept recurring "
+    "and what is "
     "still unresolved -> places 1 (transcripts), things 2 -> breadth 2. An aggregate question does "
     "not multiply by the number of items scanned. - Read every file in a folder and extract "
     "commitments; the file count is unknown -> places 1 (files), things 1 (commitments) -> breadth "
     "1; harness_requirement is exhaustiveSweep, not none. - Search calendar, mail, chats, files "
     "and transcripts for handoffs, decisions and meetings to move -> places 5, things 3 -> breadth "
-    "15. MULTI-TURN: count only what still has to be retrieved for THIS turn. Evidence already "
+    "15 -> label 10. MULTI-TURN: count only what still has to be retrieved for THIS turn. "
+    "Evidence already "
     "gathered earlier in the conversation counts as already provided, so it does not count again. "
     "A follow-up that reworks, filters, reformats or asks about material already retrieved is "
     "breadth 0, however wide the earlier turn was. A follow-up that opens a new question needing "
@@ -92,12 +96,12 @@ BREADTH_INSTRUCTIONS = (
 )
 
 BREADTH_CRITERIA = {
-    str(value): (
-        "0: no external evidence must be retrieved."
-        if value == 0
-        else f"{value}: places multiplied by things equals exactly {value}."
-    )
-    for value in range(11)
+    "0": "0: no external evidence must be retrieved.",
+    **{
+        str(value): f"{value}: places multiplied by things equals exactly {value}."
+        for value in range(1, 10)
+    },
+    "10": "10 or more: places multiplied by things is at least 10.",
 }
 
 DEFAULT_QUESTIONS: dict[str, dict[str, Any]] = {

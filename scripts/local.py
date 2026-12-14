@@ -171,7 +171,9 @@ def main() -> int:
     try:
         settings = Settings()
     except ValidationError as exc:
-        fields = ", ".join(str(error["loc"][0]) for error in exc.errors())
+        fields = ", ".join(
+            str(error["loc"][0]) if error["loc"] else error["msg"] for error in exc.errors()
+        )
         print(f"Invalid local configuration: {fields}. See .env.example.", file=sys.stderr)
         return 1
     if args.command == "doctor":

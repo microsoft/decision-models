@@ -18,8 +18,11 @@ def parse_choice(answer: dict, choices: set[str], dimension: str) -> DimensionRe
     validate_distribution(parsed.probabilities, choices)
     if parsed.choice not in choices:
         raise ServiceError(502, f"System One selected an unsupported {dimension} label.")
+    confidence = parsed.probabilities[parsed.choice]
+    if confidence < max(parsed.probabilities.values()):
+        raise ServiceError(502, f"System One selected a non-highest-probability {dimension} label.")
     return DimensionResult(
         label=parsed.choice,
-        confidence=max(parsed.probabilities.values()),
+        confidence=confidence,
         probabilities=parsed.probabilities,
     )

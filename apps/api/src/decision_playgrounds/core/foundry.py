@@ -63,7 +63,10 @@ class Foundry:
             if len(images) > 8:
                 raise ServiceError(422, "Multimodal requests support at most eight shared images.")
             assets = {f"image-{uuid4().hex}": image_asset(image) for image in images}
-            body.update(state={"context": state, "images": list(assets)}, assets=assets)
+            body.update(
+                state={"context": state, "images": [f"image:{name}" for name in assets]},
+                assets=assets,
+            )
             if len(json.dumps(body, ensure_ascii=False).encode()) > 32 * 1024 * 1024:
                 raise ServiceError(413, "The encoded multimodal request exceeds 32 MiB.")
         if self._sdk is None:

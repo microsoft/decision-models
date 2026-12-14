@@ -5,6 +5,7 @@ from typing import Any, Literal
 from fastapi import APIRouter, Request
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from decision_playgrounds.core.cancellation import run_until_disconnect
 from decision_playgrounds.core.config import ProviderName
 from decision_playgrounds.core.errors import ServiceError
 from decision_playgrounds.core.foundry import Foundry, validate_distribution
@@ -56,11 +57,6 @@ async def _ask(
     raise AssertionError("Unreachable retry state")
 
 
-async def _disconnected(request: Request) -> None:
-    while (await request.receive())["type"] != "http.disconnect":
-        pass
-
-
 class NoulAnswer(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -106,19 +102,11 @@ def parse_satisfied(raw: dict) -> SatisfactionResult:
 @router.post("/computer/decide", response_model=DecisionResponse)
 @router.post("/computer-use/decision", response_model=DecisionResponse, include_in_schema=False)
 async def decide(payload: DecideRequest, request: Request) -> DecisionResponse:
-    decision = asyncio.create_task(_decide(payload, request.app.state.system_one))
-    disconnected = asyncio.create_task(_disconnected(request))
-    try:
-        done, _ = await asyncio.wait({decision, disconnected}, return_when=asyncio.FIRST_COMPLETED)
-        if disconnected in done:
-            await disconnected
-            raise ServiceError(499, "The computer-use decision was cancelled.")
-        return await decision
-    finally:
-        for task in (decision, disconnected):
-            if not task.done():
-                task.cancel()
-        await asyncio.gather(decision, disconnected, return_exceptions=True)
+    return await run_until_disconnect(
+        request,
+        _decide(payload, request.app.state.system_one),
+        message="The computer-use decision was cancelled.",
+    )
 
 
 async def _decide(payload: DecideRequest, system_one: Foundry) -> DecisionResponse:

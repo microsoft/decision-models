@@ -4,6 +4,10 @@ Open `/demos/product-onboarding` after the [local setup](../../README.md#local-p
 Answer the fictional product's form. Typed decisions select the next approved
 question and decide when enough evidence exists to personalize the experience.
 Compare the default and edited questions without adding a generation model.
+The code-owned personalization decision ends the flow, even if some approved
+questions remain unanswered. An `Ask ...` decision only opens that unanswered
+approved question; if none is available, the UI stays explicitly unresolved
+and shows the decision for review rather than declaring completion.
 
 - [Playground page](frontend/page.tsx)
 - [Question bank, examples, and deterministic policy](backend/profile.py)

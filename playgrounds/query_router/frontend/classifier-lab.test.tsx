@@ -96,3 +96,33 @@ it("shows a spec loading error and lets the user retry", async () => {
   await screen.findByLabelText("Question 1 instructions");
   expect(screen.getByRole("button", { name: "Run" })).toBeEnabled();
 });
+
+it("averages latency over completed queries after a partial failure and displays overflow breadth", async () => {
+  const fetchMock = vi.fn<typeof fetch>()
+    .mockResolvedValueOnce(Response.json(defaultPrompts))
+    .mockImplementationOnce(async () => Response.json({
+      results: [{
+        index: 0,
+        requirement: { label: "none", confidence: 1, probabilities: { none: 1 } },
+        breadth: { label: "10", confidence: 1, probabilities: { "10": 1 } },
+      }],
+      pi_elapsed_ms: 100,
+    }))
+    .mockImplementationOnce(async () => Response.json({
+      results: [{
+        index: 0,
+        requirement: { label: "none", confidence: 1, probabilities: { none: 1 } },
+        breadth: { label: "0", confidence: 1, probabilities: { "0": 1 } },
+      }],
+      pi_elapsed_ms: 100,
+    }))
+    .mockResolvedValueOnce(Response.json({ detail: "Foundry unavailable." }, { status: 503 }));
+  vi.stubGlobal("fetch", fetchMock);
+  render(<ClassifierLab />);
+  await screen.findByLabelText("Question 1 instructions");
+  fireEvent.click(screen.getByRole("button", { name: "Run" }));
+  expect(await screen.findByRole("alert")).toHaveTextContent("Foundry unavailable.");
+  expect(screen.getByText("100 ms")).toBeInTheDocument();
+  expect(screen.getByText("Breadth 10+")).toBeInTheDocument();
+  expect(fetchMock).toHaveBeenCalledTimes(4);
+});

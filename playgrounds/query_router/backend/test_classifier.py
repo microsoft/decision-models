@@ -4,11 +4,14 @@ from unittest.mock import AsyncMock
 import httpx
 import pytest
 from fastapi.testclient import TestClient
+from starlette.requests import Request
 
 from decision_playgrounds.core.config import Settings
 from decision_playgrounds.core.errors import ServiceError
 from decision_playgrounds.main import create_app
 from playgrounds.query_router.backend.questions import DEFAULT_QUESTIONS
+from playgrounds.query_router.backend.router import classify
+from playgrounds.query_router.backend.schemas import ClassifyRequest
 
 
 @pytest.fixture
@@ -182,3 +185,80 @@ async def test_request_body_limit_applies_to_chunked_requests():
             headers={"Content-Type": "application/json"},
         )
     assert response.status_code == 413
+
+
+@pytest.mark.parametrize("completed_count", [0, 1])
+@pytest.mark.parametrize("cancel_handler", [False, True])
+async def test_disconnect_cancels_query_execution_without_dispatching_remaining_queries(
+    app, completed_count, cancel_handler
+):
+    waiting = asyncio.Event()
+    cancelled = asyncio.Event()
+    disconnect = asyncio.Event()
+    calls = []
+
+    async def ask(provider, state, questions):
+        calls.append(state)
+        if len(calls) > completed_count:
+            waiting.set()
+            try:
+                await asyncio.Future()
+            finally:
+                cancelled.set()
+        return {
+            "requirement": answer("none", questions["requirement"]["criteria"]),
+            "breadth": answer("0", questions["breadth"]["criteria"]),
+        }, {}
+
+    app.state.system_one = AsyncMock()
+    app.state.system_one.ask.side_effect = ask
+
+    async def receive():
+        await disconnect.wait()
+        return {"type": "http.disconnect"}
+
+    request = Request({"type": "http", "app": app}, receive=receive)
+    payload = ClassifyRequest(queries=["First", "Second", "Third"], prompts=DEFAULT_QUESTIONS)
+    task = asyncio.create_task(classify(payload, request))
+    try:
+        await asyncio.wait_for(waiting.wait(), timeout=2)
+        if cancel_handler:
+            task.cancel()
+            with pytest.raises(asyncio.CancelledError):
+                await asyncio.wait_for(task, timeout=2)
+        else:
+            disconnect.set()
+            with pytest.raises(ServiceError) as caught:
+                await asyncio.wait_for(task, timeout=2)
+            assert caught.value.status == 499
+        assert cancelled.is_set()
+        assert calls == payload.queries[: completed_count + 1]
+    finally:
+        task.cancel()
+        await asyncio.gather(task, return_exceptions=True)
+
+
+def test_breadth_overflow_is_explicit_and_survives_classification(client, app):
+    app.state.system_one.ask = AsyncMock(
+        return_value=(
+            {
+                "requirement": answer("none", DEFAULT_QUESTIONS["requirement"]["criteria"]),
+                "breadth": answer("10", DEFAULT_QUESTIONS["breadth"]["criteria"]),
+            },
+            {},
+        )
+    )
+    prompts = client.get("/api/classifier/prompts").json()
+    assert "10 or more" in prompts["breadth"]["criteria"]["10"]
+    assert "breadth 32 -> label 10" in prompts["breadth"]["instructions"]
+    assert "breadth 15 -> label 10" in prompts["breadth"]["instructions"]
+    response = client.post(
+        "/api/classifier/classify",
+        json={
+            "queries": ["Compare four metrics in each of the last eight reports."],
+            "prompts": prompts,
+        },
+    )
+    assert response.status_code == 200
+    assert response.json()["results"][0]["breadth"]["label"] == "10"
+    assert app.state.system_one.ask.await_args.args[2] == prompts

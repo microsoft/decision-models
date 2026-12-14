@@ -1,6 +1,8 @@
 import asyncio
 import base64
 import json
+import subprocess
+import sys
 from io import BytesIO
 from unittest.mock import AsyncMock
 from uuid import uuid4
@@ -10,7 +12,7 @@ import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from decision_playgrounds.core.config import Settings
+from decision_playgrounds.core.config import ROOT, Settings
 from decision_playgrounds.core.errors import ServiceError
 from decision_playgrounds.core.foundry import Foundry
 from decision_playgrounds.main import create_app
@@ -117,12 +119,15 @@ async def test_multimodal_uses_user_deployment_and_shared_assets_without_private
         body = json.loads(request.content)
         assert body["model"] == "image-deployment"
         assert body["state"]["context"] == {"task": "garment"}
-        [asset_id] = body["state"]["images"]
-        assert body["assets"][asset_id] == {
-            "type": "image",
-            "format": "png",
-            "data_base64": image.split(",")[1],
-        }
+        references = body["state"]["images"]
+        assert len(references) == len(set(references)) == 2
+        assert set(references) == {f"image:{name}" for name in body["assets"]}
+        for reference in references:
+            assert body["assets"][reference.removeprefix("image:")] == {
+                "type": "image",
+                "format": "png",
+                "data_base64": image.split(",")[1],
+            }
         return httpx.Response(200, json={"answers": {"q": {}}, "usage": {}})
 
     settings = Settings(
@@ -135,6 +140,22 @@ async def test_multimodal_uses_user_deployment_and_shared_assets_without_private
         foundry.token.get = AsyncMock(return_value="offline-test-token")
         await foundry.ask_multimodal(
             {"task": "garment"},
-            [image],
+            [image, image],
             {"q": {"type": "choice", "criteria": {"shirt": "Shirt", "other": "Other"}}},
         )
+
+
+@pytest.mark.parametrize("command", ["doctor", "dev", "start"])
+def test_launcher_reports_model_level_configuration_errors(command, monkeypatch):
+    monkeypatch.setenv("WEB_PORT", "3307")
+    monkeypatch.setenv("API_PORT", "3307")
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/local.py"), command],
+        capture_output=True,
+        text=True,
+        timeout=10,
+        check=False,
+    )
+    assert result.returncode == 1
+    assert "WEB_PORT and API_PORT must differ" in result.stderr
+    assert "Traceback" not in result.stderr

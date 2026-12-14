@@ -24,5 +24,5 @@ def questions(value: dict[str, Any]) -> Questions:
 
 
 def choice(answer: dict[str, Any]) -> tuple[str, float]:
-    probabilities = answer["probabilities"]
-    return answer["value"], max(probabilities.values())
+    value = answer["value"]
+    return value, answer["probabilities"][value]
