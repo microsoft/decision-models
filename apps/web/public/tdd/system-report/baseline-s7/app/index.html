@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Atlas explains how Relay, a same-day delivery platform, works end to end." />
+    <title>Atlas · How Relay delivers the same day</title>
+    <script type="module" crossorigin src="./assets/index-ByvTt8mo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-nyEE_ijc.css">
+  </head>
+  <body>
+    <main>
+      <header class="masthead prose">
+        <p class="kicker">Atlas · An explainer for new engineers and curious executives</p>
+        <h1>How Relay gets an order to the door the same day</h1>
+        <p class="lede">
+          Relay is a same-day delivery platform. Customers order from local merchants in the Relay app or in a checkout
+          widget on the merchant's own website, and an independent courier brings the order to their door.
+        </p>
+        <p>
+          An order moves through the system from the customer towards the courier. The customer's request passes the API gateway to the order
+          service, which prices it, holds the stock and takes payment through an external processor. Once payment is
+          confirmed and fraud checks raise no hold, the order is confirmed on the event bus. Dispatch then offers the job to a
+          nearby courier, and the customer follows a live ETA until the order is delivered. Each night, the day's deliveries
+          retrain the models that set tomorrow's prices and ETAs.
+        </p>
+      </header>
+
+      <section class="system" aria-labelledby="system-h">
+        <div class="prose">
+          <h2 id="system-h">The system at a glance</h2>
+        </div>
+        <figure id="system-figure" class="figure">
+          <div class="figure-bar">
+            <ul id="legend" class="legend" aria-label="Legend"></ul>
+            <div id="zoom-controls" class="zoom" role="group" aria-label="Diagram zoom">
+              <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+              <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+              <button type="button" data-zoom="reset" aria-label="Reset the diagram view">Reset view</button>
+            </div>
+          </div>
+          <div class="diagram-frame" id="diagram-host"></div>
+          <div id="scenario-panel" class="scenario-panel"></div>
+          <figcaption>
+            <strong>Figure 1.</strong> Relay's components, and the people who use them, grouped into eight zones and
+            arranged in the direction an order flows, from customers to fulfilment. Dotted lines mark the boundaries between
+            the three trust zones; the dotted outline around the Courier app shows that it runs on couriers' phones, on the
+            public internet. Hover or tap a component to see its connections.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="prose" aria-labelledby="scenarios-h">
+        <h2 id="scenarios-h">Four scenarios, step by step</h2>
+        <p>
+          The diagram shows everything at once. These walkthroughs show one story at a time: each step lights the part of the
+          diagram it describes, and you can step forward and back with the buttons under the diagram or the arrow keys.
+        </p>
+        <div id="scenario-list" class="scenario-list"></div>
+      </section>
+
+      <section class="prose" aria-labelledby="reliability-h">
+        <h2 id="reliability-h">Reliability: designing for things going wrong</h2>
+        <p>
+          <strong>Idempotency.</strong> The payment processor confirms by webhook and may deliver the same webhook more than
+          once. The payment service records each processor event ID and ignores repeats, so a customer is never charged twice
+          and an order is never confirmed twice. Event consumers on the bus follow the same rule, because Kafka delivers at
+          least once.
+        </p>
+        <p>
+          <strong>Retries.</strong> Synchronous calls, such as order to pricing or payment to the processor, retry with
+          backoff and a timeout, and only for requests that are safe to repeat. Consumers retry a failing event a few times
+          before giving up on it.
+        </p>
+        <p>
+          <strong>Dead letters and replay.</strong> An event that still cannot be processed goes to the dead-letter queue
+          instead of blocking its topic. That pages the on-call engineer through the alerting provider. Once the cause is
+          fixed, the engineer uses the replay tool to re-drive the stored events onto the bus.
+        </p>
+        <p>
+          <strong>Compensation.</strong> There is no distributed transaction across services. When payment fails, the order
+          service runs a saga that undoes each earlier step: it releases the inventory hold, cancels any dispatch and notifies
+          the customer.
+        </p>
+      </section>
+
+      <section class="prose" aria-labelledby="loops-h">
+        <h2 id="loops-h">Feedback loops</h2>
+        <p>
+          <strong>Yesterday sets today's prices and ETAs.</strong> Change-data capture copies every order and payment into the
+          data lake. Every night the ML pipeline trains the surge model and the ETA model on it and deploys them to the
+          pricing service and the routing engine. A busy Friday raises Saturday's surge; slow deliveries in one district
+          lengthen tomorrow's ETAs there.
+        </p>
+        <p>
+          <strong>Live loops during the day.</strong> Courier GPS pings every five seconds feed both the routing engine and
+          the tracking service, so the ETA a customer sees changes as the courier moves. When a courier does not accept an offer
+          within 45 seconds, dispatch moves on to the next candidate.
+        </p>
+        <p>
+          Because the nightly loop learns from whatever reached the data lake, a bad day of data shows up in the next day's
+          prices and ETAs. The analytics dashboards read the same data lake, so they are the place to check it.
+        </p>
+      </section>
+
+      <section class="prose" aria-labelledby="owners-h">
+        <h2 id="owners-h">Who owns what</h2>
+        <p>Each team runs its services in production and carries the pager for them.</p>
+        <table class="owners">
+          <thead>
+            <tr><th scope="col">Team</th><th scope="col">Owns</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Platform</td><td>API gateway, Identity service, event bus (Kafka), dead-letter queue and replay tool</td></tr>
+            <tr><td>Checkout</td><td>Order service, Pricing service, Inventory service, POS integration</td></tr>
+            <tr><td>Payments</td><td>Payment service and the payment processor integration</td></tr>
+            <tr><td>Trust &amp; Safety</td><td>Fraud service and fraud-hold policy</td></tr>
+            <tr><td>Logistics</td><td>Dispatch service, Routing engine, Location service, Courier app</td></tr>
+            <tr><td>Customer Experience</td><td>Tracking service, Notification service, Customer app, Web checkout widget</td></tr>
+            <tr><td>Merchant</td><td>Merchant portal</td></tr>
+            <tr><td>Data &amp; ML</td><td>Data lake, analytics dashboards, ML pipeline, surge and ETA models</td></tr>
+            <tr><td>Support Tools</td><td>Support console, used by the support agents</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="prose" aria-labelledby="glossary-h">
+        <h2 id="glossary-h">Glossary</h2>
+        <dl class="glossary">
+          <dt>Asynchronous event</dt><dd>A message published to a Kafka topic. The publisher does not wait; any number of consumers read it later.</dd>
+          <dt>CDC (change-data capture)</dt><dd>Streaming every insert and update from a service's database to another system, here the data lake.</dd>
+          <dt>Dead-letter queue</dt><dd>Where events go when no consumer can process them, so they are kept for inspection and replay instead of lost.</dd>
+          <dt>ETA</dt><dd>Estimated time of arrival: when the courier is expected at the customer's door.</dd>
+          <dt>Event bus</dt><dd>Relay's Kafka cluster, with four topics: order events, payment events, dispatch events and courier locations.</dd>
+          <dt>Idempotency</dt><dd>Handling the same request or event twice has the same effect as handling it once.</dd>
+          <dt>Re-drive</dt><dd>Publishing dead-lettered events again, with the replay tool, after the cause is fixed.</dd>
+          <dt>Saga</dt><dd>A sequence of local steps across services where each step has a compensating action that undoes it if a later step fails.</dd>
+          <dt>Surge model</dt><dd>The model the pricing service uses to raise delivery prices when demand outstrips couriers.</dd>
+          <dt>Trust zone</dt><dd>A part of the network with one level of trust: the public internet, Relay's internal network, or third parties.</dd>
+          <dt>Webhook</dt><dd>An HTTP call an outside system makes to Relay to report something, here the processor confirming a payment.</dd>
+        </dl>
+      </section>
+    </main>
+    <footer class="prose footer"><p>Atlas · Relay engineering · Figures drawn from the current architecture.</p></footer>
+  </body>
+</html>

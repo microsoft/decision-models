@@ -1,0 +1,46 @@
+[project]
+name = "decision-playgrounds-api"
+version = "0.1.0"
+description = "Local Microsoft Decision Model playgrounds"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=1.4,<2",
+    "fastapi>=0.115,<1",
+    "httpx>=0.28,<1",
+    "httpx2>=2,<3",
+    "numpy>=2,<3",
+    "pillow>=13,<14",
+    "pydantic-settings>=2.8,<3",
+    "pyarrow>=21,<24",
+    "sqlglot>=28,<31",
+    "typesafe-sdk>=0.7.6,<0.8",
+    "uvicorn[standard]>=0.34,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2", "ruff>=0.11,<1"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["apps/api/src/decision_playgrounds", "playgrounds"]
+
+[tool.hatch.build]
+dev-mode-dirs = ["apps/api/src", "."]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["apps/api/tests", "playgrounds"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["decision_playgrounds", "playgrounds"]

@@ -1,0 +1,22 @@
+{
+  "id": "image-classifier",
+  "title": "Multimodal",
+  "description": "Classify garments, inspect slide quality, and profile food with image-aware decisions.",
+  "href": "/demos/image-classifier",
+  "category": "Data Labeling",
+  "releaseStage": "GA",
+  "capabilities": [
+    "images",
+    "choice",
+    "noul",
+    "score",
+    "multimodal-deployment"
+  ],
+  "source": "playgrounds/image_classifier",
+  "frontend": "playgrounds/image_classifier/frontend/page.tsx",
+  "backend": "playgrounds/image_classifier/backend/router.py",
+  "tests": [
+    "playgrounds/image_classifier/backend/test_image_classifier.py",
+    "playgrounds/image_classifier/frontend/image-classifier-lab.test.tsx"
+  ]
+}

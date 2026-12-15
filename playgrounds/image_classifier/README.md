@@ -1,0 +1,26 @@
+# Multimodal
+
+Open `/demos/image-classifier` after the [local setup](../../README.md#local-playgrounds).
+Your Foundry deployment must support **image input** on System One; configuring
+a text-only deployment is insufficient. Upload PNG, JPEG, or WebP images, or use:
+
+- Fashion-MNIST garment classification (MIT; attribution and license included
+  with the [mini corpus](../../apps/web/public/datasets/fashion-mnist)).
+- Slide quality: six [original synthetic slides](../../apps/web/public/datasets/powerpoint-slides/README.md),
+  each with three authored layout variants. The hosted user-provided slide deck
+  is deliberately not redistributed; fixture pixels differ, not the editor UI.
+- Food Profiler: qualitative food and diet evidence, with explicit uncertainty.
+  The six Nutrition5k examples are CC BY 4.0, attributed to Thames et al.,
+  *Nutrition5k*, CVPR 2021, Google Research.
+  [Upstream](https://github.com/google-research-datasets/Nutrition5k),
+  [license](https://creativecommons.org/licenses/by/4.0/),
+  [sample provenance and hashes](backend/food_profiler/data/benchmarks.json).
+  Cropped sample PNGs and generated thumbnails are derived from that dataset.
+  This is not medical advice, allergy certification, or measured nutrition.
+
+[UI](frontend), [classification API](backend), and
+Food Profiler's [UI](frontend/food-profiler) and [backend](backend/food_profiler)
+are owned by this playground. Domain tests live beside their implementation.
+Images are bounded and decoded server-side before attaching Foundry assets.
+See [contributing](../../CONTRIBUTING.md) and
+[Hillclimb MD1](../../.github/skills/hillclimb-md1/SKILL.md).

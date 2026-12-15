@@ -1,0 +1,20 @@
+{
+  "id": "product-onboarding",
+  "title": "Product Onboarding",
+  "description": "Adapt a product's onboarding questions and starting experience to user answers.",
+  "href": "/demos/product-onboarding",
+  "category": "Agent Control",
+  "releaseStage": "GA",
+  "capabilities": [
+    "text",
+    "choice",
+    "noul",
+    "interactive"
+  ],
+  "source": "playgrounds/product_onboarding",
+  "frontend": "playgrounds/product_onboarding/frontend/page.tsx",
+  "backend": "playgrounds/product_onboarding/backend/profile.py",
+  "tests": [
+    "playgrounds/product_onboarding/backend/test_profile.py"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "decision-models",
+  "private": true,
+  "workspaces": ["apps/web"]
+}

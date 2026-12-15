@@ -1,0 +1,22 @@
+{
+  "id": "computer-use",
+  "title": "Computer use",
+  "description": "Let typed decisions operate a simulated browser with code-owned safety gates.",
+  "href": "/demos/computer-use",
+  "category": "Agent Control",
+  "releaseStage": "GA",
+  "capabilities": [
+    "text",
+    "choice",
+    "noul",
+    "interactive",
+    "cancellation"
+  ],
+  "source": "playgrounds/computer_use",
+  "frontend": "playgrounds/computer_use/frontend/page.tsx",
+  "backend": "playgrounds/computer_use/backend/router.py",
+  "tests": [
+    "playgrounds/computer_use/backend/test_computer_use.py",
+    "playgrounds/computer_use/frontend/computer-use-lab.test.tsx"
+  ]
+}

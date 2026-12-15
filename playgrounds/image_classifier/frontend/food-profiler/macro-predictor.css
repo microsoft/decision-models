@@ -1,0 +1,51 @@
+.macro-body { padding: 20px; font-size: 12px; line-height: 1.7; }
+.macro-body p { margin: 0 0 16px; color: var(--muted); }
+.macro-body h3 { margin: 20px 0 10px; font-size: 13px; font-weight: 600; }
+.macro-body a { color: var(--console-accent); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.macro-body .macro-note { font-size: 10px; line-height: 1.7; margin-top: 15px; }
+.macro-flow { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; font-size: 9px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+.macro-photo { margin: 0; border: 1px solid var(--border); background: var(--surface-muted); }
+.macro-photo img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: contain; background: #111; }
+.macro-photo figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 12px; font-size: 11px; background: var(--surface); }
+.macro-photo figcaption span { color: var(--muted); font-size: 10px; }
+.macro-empty { display: flex; flex-direction: column; align-items: center; padding: 30px 16px 20px; text-align: center; color: var(--muted); }
+.macro-empty h3 { color: var(--foreground); margin: 10px 0; }
+.macro-empty p { max-width: 480px; }
+.macro-result-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 20px 0 15px; }
+.macro-result-heading h3 { margin: 0; }
+.macro-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 18px 0; }
+.macro-metric { display: flex; flex-direction: column; gap: 5px; padding: 12px 10px; border: 1px solid var(--border); }
+.macro-metric small { color: var(--muted); font-size: 10px; }
+.macro-metric strong { font-size: 16px; font-weight: 500; }
+.macro-metric span { font-size: 9px; color: var(--muted); }
+.macro-profile-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 18px 0; }
+.macro-profile-cards .macro-metric strong { font-size: 14px; overflow-wrap: anywhere; }
+.macro-source-record { max-width: 100%; max-height: 300px; overflow: auto; font-size: 10px; }
+.macro-table-wrap { overflow-x: auto; }
+.macro-table-wrap table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.macro-table-wrap caption { text-align: left; padding: 12px 0; font-weight: 600; font-size: 12px; }
+.macro-table-wrap :is(th, td) { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.macro-table-wrap th { font-weight: 500; color: var(--muted); font-size: 10px; white-space: nowrap; }
+.macro-table-wrap small { display: block; color: var(--muted); font-size: 9px; }
+.macro-control { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 20px 0; font-size: 11px; }
+.macro-control input { grid-column: 1 / -1; width: 100%; accent-color: var(--console-accent); }
+.macro-control strong { font-weight: 500; }
+.macro-comparison { margin: 15px 0; }
+.macro-comparison > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.macro-comparison dt { color: var(--muted); }
+.macro-comparison dd { margin: 0; text-align: right; }
+.macro-comparison small { display: block; color: var(--muted); font-size: 10px; }
+.macro-catalog { margin: 20px 0; padding: 12px 0; border-block: 1px solid var(--border); }
+.macro-catalog summary, .macro-trace summary { cursor: pointer; font-size: 11px; font-weight: 500; }
+.macro-catalog p { margin: 12px 0 0; font-size: 10px; }
+.macro-body .macro-warning { padding: 12px; background: var(--surface-muted); border-left: 2px solid var(--console-accent); font-size: 11px; color: var(--foreground); }
+ul.macro-warning { padding-left: 28px; }
+.macro-error { padding: 12px; border: 1px solid var(--console-danger); color: var(--console-danger); margin-bottom: 16px; overflow-wrap: anywhere; }
+.macro-error button { display: flex; margin-top: 10px; }
+.macro-trace { margin-top: 22px; border-top: 1px solid var(--border); padding-top: 14px; }
+.macro-trace p { font-size: 10px; margin-top: 10px; }
+.macro-trace pre { max-height: 360px; overflow: auto; font-size: 10px; line-height: 1.6; padding: 12px; background: var(--surface-muted); }
+.macro-spin { animation: macro-spin 1s linear infinite; }
+@keyframes macro-spin { to { transform: rotate(360deg); } }
+@media (max-width: 1200px) { .macro-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .macro-spin { animation: none; } }

@@ -1,0 +1,39 @@
+{
+  "version": "meal-profile-labels-v1",
+  "benchmark_version": "nutrition5k-macro-v1",
+  "provenance": "Developer-authored visual-profile targets, frozen before qualitative model evaluation, informed by the six original photos and source ingredient records. These are not independently reviewed human gold or thresholds derived from measured nutrient grams.",
+  "scope": "Apparent food-class prominence, not measured nutrients, percent energy or certified dietary suitability. Nuts are primarily a fat-rich component with medium protein prominence; fresh fruit is a medium carbohydrate component; high carbs requires prominent starchy or concentrated sugary foods. Small snacks/sides are small; ordinary complete individual plates are medium. Keto-style requires low visible starch/sugar and a meaningful fat-bearing component; lean protein alone is unclear.",
+  "contamination": "All six images and their source nutrition have already been exposed during prior development. No untouched-source validation is claimed.",
+  "cases": [
+    {
+      "sample_id": "plate-01",
+      "basis": "Ordinary plate of scrambled eggs, roasted yam and berries: egg-forward protein, some fat, a moderate starchy/fruit component; eggs contradict vegan appearance, and yam contradicts keto-style appearance.",
+      "labels": {"content": "food", "portion": "medium", "protein": "high", "carbs": "medium", "fat": "medium", "vegetarian": "compatible", "vegan": "contradiction", "keto_style": "contradiction"}
+    },
+    {
+      "sample_id": "plate-02",
+      "basis": "Individual plate of lean chicken and asparagus: high protein prominence, little visible starch or fat. No conspicuous fat-rich component establishes keto-style appearance.",
+      "labels": {"content": "food", "portion": "medium", "protein": "high", "carbs": "low", "fat": "low", "vegetarian": "contradiction", "vegan": "contradiction", "keto_style": "unknown"}
+    },
+    {
+      "sample_id": "plate-03",
+      "basis": "Ordinary individual plate with a substantial almond pile and non-starchy vegetables: nut-forward fat, medium protein-bearing nuts, little obvious starch/sugar; visually plant-based and keto-style, not verified keto suitability.",
+      "labels": {"content": "food", "portion": "medium", "protein": "medium", "carbs": "low", "fat": "high", "vegetarian": "compatible", "vegan": "compatible", "keto_style": "compatible"}
+    },
+    {
+      "sample_id": "plate-04",
+      "basis": "Small fruit/vegetable side: strawberries contribute medium carbohydrate prominence, with little visible protein or fat. Berries alone do not establish either high starch/sugar or fat-rich keto-style composition.",
+      "labels": {"content": "food", "portion": "small", "protein": "low", "carbs": "medium", "fat": "low", "vegetarian": "compatible", "vegan": "compatible", "keto_style": "unknown"}
+    },
+    {
+      "sample_id": "plate-05",
+      "basis": "Individual mixed-meat and cauliflower plate: major protein-rich components with some fat, little obvious starch. Meat plus non-starchy vegetables gives keto-style appearance, without asserting actual net carbs.",
+      "labels": {"content": "food", "portion": "medium", "protein": "high", "carbs": "low", "fat": "medium", "vegetarian": "contradiction", "vegan": "contradiction", "keto_style": "compatible"}
+    },
+    {
+      "sample_id": "plate-06",
+      "basis": "Fruit/nut/leaf snack: medium protein-bearing nuts, medium fruit carbohydrate prominence, substantial visible fat-rich nuts. The whole apple visibly contradicts the intended low-sugar keto-style category.",
+      "labels": {"content": "food", "portion": "small", "protein": "medium", "carbs": "medium", "fat": "high", "vegetarian": "compatible", "vegan": "compatible", "keto_style": "contradiction"}
+    }
+  ]
+}

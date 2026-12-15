@@ -4,6 +4,14 @@ Explore these demonstrations of Microsoft Decision Models. Some demos require se
 
 ## Public demos
 
+### Run in this repository
+
+- **[Query router](playgrounds/query_router/):** Edit typed questions and
+  classify queries in a local Next.js/FastAPI playground using your Foundry
+  deployment. See the [local quickstart](README.md#local-playgrounds).
+
+### Other examples
+
 - **[GitHub issue classifier](https://github.com/jennifermarsman/GitHubIssueClassifier):** Classify and label issues in GitHub repositories.
 - **[Decision model vs. LLM](https://github.com/jennifermarsman/DecisionModelSideBySide):** Compare the speed and estimated cost of a decision model and a language model side by side.
 - **[Minecraft character](https://github.com/jennifermarsman/MinecraftCharacter):** Use a person's photo and Microsoft Decision 1.1 to choose features such as hair color and length and build a Minecraft skin.
