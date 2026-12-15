@@ -15,15 +15,16 @@ it("registers an implemented playground with resolvable public source and test p
   expect(() => sourceUrl("missing")).toThrow("Unknown playground");
 });
 
-it("links every playground to a folder containing its frontend, backend, and domain tests", () => {
+it("links every playground to its implementation and domain tests", () => {
   expect(new Set(demos.map(demo => demo.id)).size).toBe(demos.length);
   for (const demo of demos) {
     expect(demo.source).toMatch(/^playgrounds\/[a-z][a-z0-9_]*$/);
     expect(demo.frontend).toBe(`${demo.source}/frontend/page.tsx`);
-    expect(demo.backend.startsWith(`${demo.source}/backend/`)).toBe(true);
+    if (demo.backend !== null) expect(demo.backend.startsWith(`${demo.source}/backend/`)).toBe(true);
+    else expect(demo.capabilities).toContain("static-showcase");
     expect(demo.tests.length).toBeGreaterThan(0);
     for (const path of demo.tests) expect(path.startsWith(`${demo.source}/`), path).toBe(true);
-    for (const path of [`${demo.source}/README.md`, demo.frontend, demo.backend, ...demo.tests]) {
+    for (const path of [`${demo.source}/README.md`, demo.frontend, ...(demo.backend ? [demo.backend] : []), ...demo.tests]) {
       expect(existsSync(resolve(process.cwd(), "../..", path)), path).toBe(true);
     }
     expect(sourceUrl(demo.id)).toContain(`/tree/main/${demo.source}`);

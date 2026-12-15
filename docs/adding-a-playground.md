@@ -70,3 +70,9 @@ npm test -- ../../playgrounds/query_router
 Full `make check` covers both app infrastructure and every playground folder.
 Framework-served static datasets remain in `apps/web/public` so their URLs and
 license notices stay stable; list any such assets in the playground guide.
+
+A frontend-only published showcase, such as
+[Software Factory](../playgrounds/software_factory/README.md), may set
+`backend` to `null` and include the `static-showcase` capability. Keep its
+frontend and offline tests colocated; do not create an empty backend or an API
+route that returns recorded model output as if it were live inference.

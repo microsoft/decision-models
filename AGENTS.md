@@ -29,6 +29,9 @@ implementations back into the app roots or add per-playground package manifests.
 Dependencies and lockfiles for both languages live at the repository root
 (the web dependency declarations remain in its npm workspace manifest).
 The catalog reads playground manifests; it does not dynamically execute them.
+Frontend-only showcases explicitly use `backend: null` and `static-showcase`;
+do not invent a backend for published static evidence or export experiment
+orchestration just to serve prebuilt apps.
 
 ## Local execution and secrets
 

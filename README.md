@@ -45,8 +45,10 @@ links to the interactive workspace and its source code:
 - [SQL Search](playgrounds/sql_search/)
 - [Computer use](playgrounds/computer_use/)
 - [Multimodal](playgrounds/image_classifier/), including Food Profiler
+- [Software Factory](playgrounds/software_factory/): three apps built in two
+  lanes, with runnable sandboxed builds and recorded test evidence
 
-Each linked folder contains its actual `frontend/` and `backend/` implementation,
+Each linked folder contains its actual `frontend/` and, where needed, `backend/` implementation,
 domain tests, guide, and manifest. Shared UI and Foundry infrastructure stay in
 `apps/`; Next.js routes are thin re-exports. See [the source layout](docs/architecture.md).
 
@@ -56,6 +58,9 @@ work before model configuration; live calls require Azure credentials and
 inputs to that resource and may incur charges. `doctor` checks configuration
 and Azure credentials without making a billable model call; deployment access
 is verified only by a real run.
+
+Software Factory is a static showcase and works without Azure configuration.
+Its published builds and results are included; the experimental harness is not.
 
 Multimodal classification and Food Profiler require an image-capable MD1
 deployment. No generative model deployment is required. The slide corpus uses original
@@ -89,6 +94,10 @@ The Community Resources site also includes reusable workflows for coding agents:
   questions and policy against expected application outcomes.
 - [Add playground](.github/skills/add-playground/SKILL.md): build with the shared
   application layout, visual style, and Foundry adapter.
+- [Decision-Driven Development](.github/skills/tdd-md1/SKILL.md): turn a plan
+  into calibrated tests for code, visuals, meaning, and user journeys, with a
+  portable TypeScript/Playwright kit. Its live checks require your own Foundry
+  configuration and approval for billable calls.
 
 Read a skill before using it, then copy its complete folder into your agent's
 supported skills directory. Browsing and copying skills does not require Azure

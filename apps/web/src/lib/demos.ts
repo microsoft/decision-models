@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Database, GitPullRequest, Images, ListFilter, MonitorUp, ScanSearch, ShieldCheck, SlidersHorizontal } from "lucide-react";
+import { Database, FlaskConical, GitPullRequest, Images, ListFilter, MonitorUp, ScanSearch, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import queryRouter from "../../../../playgrounds/query_router/playground.json";
 import ticketRouter from "../../../../playgrounds/ticket_router/playground.json";
 import firewall from "../../../../playgrounds/firewall/playground.json";
@@ -8,6 +8,7 @@ import onboarding from "../../../../playgrounds/product_onboarding/playground.js
 import sqlSearch from "../../../../playgrounds/sql_search/playground.json";
 import computerUse from "../../../../playgrounds/computer_use/playground.json";
 import multimodal from "../../../../playgrounds/image_classifier/playground.json";
+import softwareFactory from "../../../../playgrounds/software_factory/playground.json";
 
 const manifestSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
@@ -19,7 +20,7 @@ const manifestSchema = z.object({
   capabilities: z.array(z.string()),
   source: z.string().startsWith("playgrounds/"),
   frontend: z.string(),
-  backend: z.string(),
+  backend: z.string().nullable(),
   tests: z.array(z.string()),
 }).strict();
 
@@ -32,6 +33,7 @@ export const demos = [
   { ...manifestSchema.parse(sqlSearch), icon: Database },
   { ...manifestSchema.parse(computerUse), icon: MonitorUp },
   { ...manifestSchema.parse(multimodal), icon: Images },
+  { ...manifestSchema.parse(softwareFactory), icon: FlaskConical },
 ];
 export const publicRepository = "https://github.com/microsoft/decision-models";
 export const quickstartUrl = `${publicRepository}#local-playgrounds`;

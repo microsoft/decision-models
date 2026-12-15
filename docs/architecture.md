@@ -63,13 +63,16 @@ stay shared: the four decision labs each own their Python profile and page,
 but reuse one React workspace and durable batch implementation.
 Multimodal owns Food Profiler as a subfeature in the same folder.
 Static datasets served at existing URLs remain in `apps/web/public`.
+Software Factory is frontend-only: its colocated comparison UI uses published
+data and sandboxed builds under `apps/web/public/tdd`, not a Python route or the
+internal experimental harness. Its manifest explicitly sets `backend` to `null`.
 
 Portable domain UI/logic can be copied into a hosting app; that app must apply its own
 authentication, quotas, telemetry, and curated route registration around it.
 Do not add those hosting services to this local application.
 
 The catalog explicitly registers Query router, four decision labs, SQL Search,
-Computer use, and Multimodal (including Food Profiler).
+Computer use, Multimodal (including Food Profiler), and Software Factory.
 All supported inference uses the same developer-configured Foundry adapter.
 
 Decision-lab batches persist admission and item results in an ignored local
