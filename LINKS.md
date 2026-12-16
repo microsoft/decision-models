@@ -10,6 +10,7 @@
 + Microsoft Decision 1.1: https://aka.ms/decision-model-ga 
 
 ## Documentation
-See https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision.  
+See https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision
+Example OSS Decision Benchmarks https://github.com/microsoftconnect/Decision-Benchmarks
 
 [Back to home](./README.md)
