@@ -4,7 +4,7 @@
   "description": "Four winter mini demos: remix leftovers, pack a carry-on from photos, pick a game night everyone enjoys, and balance a potluck.",
   "href": "/demos/holiday",
   "category": "Seasonal demos",
-  "releaseStage": "Preview",
+  "releaseStage": "GA",
   "capabilities": ["foundry-md1", "multimodal"],
   "source": "playgrounds/holiday",
   "frontend": "playgrounds/holiday/frontend/page.tsx",

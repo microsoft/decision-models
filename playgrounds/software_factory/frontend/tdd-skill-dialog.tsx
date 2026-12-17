@@ -9,7 +9,7 @@ export function TddSkillDialog({ skill, trigger }: { skill: string; trigger?: Re
     <SkillDialog
       skill={skill}
       trigger={trigger}
-      name="Decision-Driven Development"
+      name="Test-Driven Development"
       path=".github/skills/tdd-md1/SKILL.md"
       tagline={<>From plain-text plans<br />to calibrated tests.</>}
       description="Turn plain-text requirements into a test suite where code checks what it can and calibrated MD1 checks cover visuals, feel, and unstructured data. Includes a TypeScript kit for Playwright."

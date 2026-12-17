@@ -96,7 +96,7 @@ The Community Resources site also includes reusable workflows for coding agents:
   questions and policy against expected application outcomes.
 - [Add playground](.github/skills/add-playground/SKILL.md): build with the shared
   application layout, visual style, and Foundry adapter.
-- [Decision-Driven Development](.github/skills/tdd-md1/SKILL.md): turn a plan
+- [Test-Driven Development](.github/skills/tdd-md1/SKILL.md): turn a plan
   into calibrated tests for code, visuals, meaning, and user journeys, with a
   portable TypeScript/Playwright kit. Its live checks require your own Foundry
   configuration and approval for billable calls.

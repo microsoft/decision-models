@@ -1,10 +1,10 @@
 {
   "id": "software-factory",
   "title": "Software Factory",
-  "description": "Compare apps built from the same plan with code-only tests or Decision-Driven Development, then reuse the skill.",
+  "description": "Compare apps built from the same plan with code-only tests or Test-Driven Development, then reuse the skill.",
   "href": "/demos/software-factory",
   "category": "Developer workflow",
-  "releaseStage": "Preview",
+  "releaseStage": "GA",
   "capabilities": ["static-showcase", "sandboxed-apps", "agent-skill"],
   "source": "playgrounds/software_factory",
   "frontend": "playgrounds/software_factory/frontend/page.tsx",

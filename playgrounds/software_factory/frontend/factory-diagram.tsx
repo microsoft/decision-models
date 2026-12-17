@@ -27,15 +27,15 @@ function Box({ n }: { n: Node }) {
   );
 }
 
-/** The software factory, with the Decision-Driven Development skill as phase 1. Scales with its container. */
+/** The software factory, with the Test-Driven Development skill as phase 1. Scales with its container. */
 export function FactoryDiagram() {
   const id = useId();
   return (
     <figure className="sf-diagram">
       <div className="sf-diagram-scroll" tabIndex={0} role="group" aria-label="Software factory diagram; scroll horizontally on small screens">
         <svg viewBox="0 0 1240 440" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby={`${id}-t`} aria-describedby={`${id}-d`}>
-          <title id={`${id}-t`}>Software factory with Decision-Driven Development</title>
-          <desc id={`${id}-d`}>A plan enters phase 1, where the Decision-Driven Development skill writes code tests, MD1 checks, MD1 quizzes and MD1 journeys, and calibrates every MD1 check on good, bad and near-miss examples. The suite is frozen. In phase 2 an agent changes the app, runs the frozen suite and reads the failures, repeating until the suite passes. The result is a tested app.</desc>
+          <title id={`${id}-t`}>Software factory with Test-Driven Development</title>
+          <desc id={`${id}-d`}>A plan enters phase 1, where the Test-Driven Development skill writes code tests, MD1 checks, MD1 quizzes and MD1 journeys, and calibrates every MD1 check on good, bad and near-miss examples. The suite is frozen. In phase 2 an agent changes the app, runs the frozen suite and reads the failures, repeating until the suite passes. The result is a tested app.</desc>
           <defs>
             <marker id={`${id}-a`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="var(--sf-ink)" strokeWidth="1.5" /></marker>
           </defs>
@@ -43,7 +43,7 @@ export function FactoryDiagram() {
           {/* Phase containers */}
           <g className="sf-phase sf-phase-skill"><rect x="238" y="20" width="456" height="404" rx="14" /></g>
           <text className="sf-phase-kicker" x="262" y="52">PHASE 1 · WRITE THE TESTS</text>
-          <text className="sf-phase-title" x="262" y="84">Decision-Driven Development</text>
+          <text className="sf-phase-title" x="262" y="84">Test-Driven Development</text>
           <g className="sf-phase sf-phase-loop"><rect x="784" y="20" width="274" height="404" rx="14" /></g>
           <text className="sf-phase-kicker" x="808" y="52">PHASE 2 · BUILD</text>
           <text className="sf-phase-title" x="808" y="80">Hill climb until green</text>

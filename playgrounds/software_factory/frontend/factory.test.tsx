@@ -12,17 +12,17 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 it("links all published comparisons and copies the full skill with frontmatter", async () => {
-  const skill = "---\nname: tdd-md1\n---\n# Decision-Driven Development\n";
+  const skill = "---\nname: tdd-md1\n---\n# Test-Driven Development\n";
   const writeText = vi.fn().mockResolvedValue(undefined);
   vi.stubGlobal("navigator", { clipboard: { writeText }, userAgent: navigator.userAgent });
   render(<TddHub subdemos={tddData.subdemos} skill={skill} />);
   for (const subdemo of tddData.subdemos) {
     expect(screen.getByRole("link", { name: new RegExp(subdemo.title) })).toHaveAttribute("href", `/demos/software-factory/${subdemo.slug}`);
   }
-  const trigger = screen.getByRole("button", { name: "Read & copy the Decision-Driven Development skill" });
+  const trigger = screen.getByRole("button", { name: "Read & copy the Test-Driven Development skill" });
   trigger.focus();
   fireEvent.click(trigger);
-  expect(screen.getByRole("textbox", { name: "Decision-Driven Development skill content" })).toHaveValue(skill);
+  expect(screen.getByRole("textbox", { name: "Test-Driven Development skill content" })).toHaveValue(skill);
   fireEvent.click(screen.getByRole("button", { name: "Copy skill" }));
   await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Full skill copied"));
   expect(writeText).toHaveBeenCalledExactlyOnceWith(skill);

@@ -1,7 +1,7 @@
 export const skills = [
   {
     id: "tdd-md1",
-    title: "Decision-Driven Development",
+    title: "Test-Driven Development",
     description: "Turn a plan into frozen code tests and calibrated MD1 checks for visuals, meaning, and user journeys. Includes a TypeScript kit for Playwright.",
   },
   {
