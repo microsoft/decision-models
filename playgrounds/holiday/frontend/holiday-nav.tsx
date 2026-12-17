@@ -45,7 +45,6 @@ export function HolidayNav({ demo, titleId, share = false }: { demo?: HolidayDem
       )}
       {!share && (
         <div className="holiday-nav-tools">
-          <span className="playground-release-badge" data-stage="Preview" aria-label="Feature status: Preview" title="Preview feature">Preview</span>
           <a href={holidaySourceUrl(demo)} className="holiday-nav-source" title={`Source code for ${demo?.title ?? "the Holiday Playground"}`}>
             <Code2 size={15} aria-hidden="true" /> Source
           </a>

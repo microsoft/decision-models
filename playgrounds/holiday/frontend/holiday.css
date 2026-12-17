@@ -454,7 +454,6 @@
 }
 @media (max-width: 640px) {
   .holiday-nav { padding: 0 12px; gap: 8px; }
-  .holiday-nav-tools .playground-release-badge { display: none; }
   .holiday-nav[data-stuck] .holiday-nav-home { opacity: 0; }
   .holiday-page .holiday-demo-grid { grid-template-columns: minmax(0, 1fr); }
   .holiday-head h1, .holiday-title h1 { font-size: 28px; letter-spacing: -1px; }
