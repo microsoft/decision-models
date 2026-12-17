@@ -1,0 +1,172 @@
+{
+  "fridge": [
+    {
+      "id": "turkey",
+      "name": "Leftover roast turkey",
+      "emoji": "🦃",
+      "useBy": 2
+    },
+    {
+      "id": "rice",
+      "name": "Day-old rice",
+      "emoji": "🍚",
+      "useBy": 1
+    },
+    {
+      "id": "cranberry",
+      "name": "Cranberry sauce",
+      "emoji": "🫙",
+      "useBy": 5
+    },
+    {
+      "id": "eggs",
+      "name": "Eggs",
+      "emoji": "🥚",
+      "useBy": 10
+    },
+    {
+      "id": "spinach",
+      "name": "Bag of spinach",
+      "emoji": "🥬",
+      "useBy": 2
+    },
+    {
+      "id": "mash",
+      "name": "Mashed potatoes",
+      "emoji": "🥔",
+      "useBy": 2
+    },
+    {
+      "id": "cheddar",
+      "name": "Cheddar cheese",
+      "emoji": "🧀",
+      "useBy": 14
+    },
+    {
+      "id": "baguette",
+      "name": "Half a stale baguette",
+      "emoji": "🥖",
+      "useBy": 1
+    },
+    {
+      "id": "carrots",
+      "name": "Roasted carrots",
+      "emoji": "🥕",
+      "useBy": 3
+    }
+  ],
+  "extras": [
+    {
+      "id": "gravy",
+      "name": "Leftover gravy",
+      "emoji": "🥣",
+      "useBy": 2
+    },
+    {
+      "id": "ham",
+      "name": "Glazed ham",
+      "emoji": "🍖",
+      "useBy": 4
+    },
+    {
+      "id": "tortillas",
+      "name": "Flour tortillas",
+      "emoji": "🫓",
+      "useBy": 7
+    },
+    {
+      "id": "milk",
+      "name": "Milk",
+      "emoji": "🥛",
+      "useBy": 4
+    },
+    {
+      "id": "apples",
+      "name": "Apples",
+      "emoji": "🍎",
+      "useBy": 9
+    },
+    {
+      "id": "sprouts",
+      "name": "Brussels sprouts",
+      "emoji": "🥦",
+      "useBy": 3
+    }
+  ],
+  "dishes": [
+    {
+      "id": "fried-rice",
+      "name": "Fried rice",
+      "emoji": "🍳",
+      "needs": "cooked rice, eggs, vegetables, leftover meat",
+      "minutes": 20,
+      "effort": 1,
+      "minItems": 2
+    },
+    {
+      "id": "sandwich",
+      "name": "Turkey cranberry sandwich",
+      "emoji": "🥪",
+      "needs": "bread, turkey, cranberry sauce, greens, cheese",
+      "minutes": 10,
+      "effort": 1,
+      "minItems": 2
+    },
+    {
+      "id": "frittata",
+      "name": "Frittata",
+      "emoji": "🥘",
+      "needs": "eggs, vegetables, cheese, potatoes",
+      "minutes": 30,
+      "effort": 2,
+      "minItems": 2
+    },
+    {
+      "id": "shepherds-pie",
+      "name": "Turkey shepherd's pie",
+      "emoji": "🥧",
+      "needs": "turkey or other meat, mashed potatoes, carrots or other vegetables, gravy",
+      "minutes": 50,
+      "effort": 3,
+      "minItems": 3
+    },
+    {
+      "id": "soup",
+      "name": "Turkey vegetable soup",
+      "emoji": "🍲",
+      "needs": "turkey, carrots, greens, potatoes, rice",
+      "minutes": 45,
+      "effort": 2,
+      "minItems": 2
+    }
+  ],
+  "extraDishes": [
+    {
+      "id": "quesadillas",
+      "name": "Quesadillas",
+      "emoji": "🌮",
+      "needs": "tortillas, cheese, leftover meat, greens",
+      "minutes": 15,
+      "effort": 1,
+      "minItems": 2
+    },
+    {
+      "id": "bread-pudding",
+      "name": "Bread pudding",
+      "emoji": "🍮",
+      "needs": "stale bread, eggs, milk, fruit",
+      "minutes": 60,
+      "effort": 2,
+      "minItems": 2
+    },
+    {
+      "id": "potato-cakes",
+      "name": "Potato cakes",
+      "emoji": "🥞",
+      "needs": "mashed potatoes, eggs, cheese",
+      "minutes": 25,
+      "effort": 2,
+      "minItems": 2
+    }
+  ]
+}

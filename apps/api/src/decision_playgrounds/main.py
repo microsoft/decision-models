@@ -14,6 +14,7 @@ from decision_playgrounds.core.request_body import BoundedBody
 from decision_playgrounds.shared.decision_labs.batch import LocalBatches
 from decision_playgrounds.shared.decision_labs.router import router as decision_router
 from playgrounds.computer_use.backend.router import router as computer_router
+from playgrounds.holiday.backend.router import router as holiday_router
 from playgrounds.image_classifier.backend.router import router as image_router
 from playgrounds.query_router.backend.router import router as classifier_router
 from playgrounds.sql_search.backend.router import router as sql_router
@@ -94,6 +95,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(computer_router, prefix="/api")
     app.include_router(sql_router, prefix="/api")
     app.include_router(image_router, prefix="/api")
+    app.include_router(holiday_router, prefix="/api")
     return app
 
 

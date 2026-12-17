@@ -9,6 +9,9 @@ Explore these demonstrations of Microsoft Decision Models. Some demos require se
 - **[Query router](playgrounds/query_router/):** Edit typed questions and
   classify queries in a local Next.js/FastAPI playground using your Foundry
   deployment. See the [local quickstart](README.md#local-playgrounds).
+- **[Holiday Playground](playgrounds/holiday/):** Four small seasonal demos in
+  which MD1 answers many typed questions and code builds the plan: leftovers,
+  carry-on packing from photos, a group game night, and a potluck.
 
 ### Other examples
 

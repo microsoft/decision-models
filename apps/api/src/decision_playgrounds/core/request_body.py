@@ -5,6 +5,7 @@ IMAGE_ROUTES = {
     "/api/image-classifier/classify",
     "/api/macro-predictor/classify",
     "/api/macro-predictor/predict",
+    "/api/holiday/carry-on",
 }
 
 

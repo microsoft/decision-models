@@ -47,6 +47,8 @@ links to the interactive workspace and its source code:
 - [Multimodal](playgrounds/image_classifier/), including Food Profiler
 - [Software Factory](playgrounds/software_factory/): three apps built in two
   lanes, with runnable sandboxed builds and recorded test evidence
+- [Holiday Playground](playgrounds/holiday/): four winter mini demos (Leftover
+  Remix, Carry-on Only, Cozy Night Picker, Potluck Visualizer), each in its own folder
 
 Each linked folder contains its actual `frontend/` and, where needed, `backend/` implementation,
 domain tests, guide, and manifest. Shared UI and Foundry infrastructure stay in

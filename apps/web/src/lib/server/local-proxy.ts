@@ -5,6 +5,7 @@ const MAX_BODY_BYTES = 300_000;
 const imageRoutes = new Set([
   "image-classifier/classify",
   "macro-predictor/classify", "macro-predictor/predict",
+  "holiday/carry-on",
 ]);
 
 const routes = new Map([
@@ -23,6 +24,10 @@ const routes = new Map([
   ["macro-predictor/reference", "POST"],
   ["macro-predictor/classify", "POST"],
   ["macro-predictor/predict", "POST"],
+  ["holiday/leftovers", "POST"],
+  ["holiday/cozy", "POST"],
+  ["holiday/potluck", "POST"],
+  ["holiday/carry-on", "POST"],
 ]);
 for (const profile of ["ticket-router", "firewall", "code-reviewer", "product-onboarding"]) {
   routes.set(`${profile}/profile`, "GET");

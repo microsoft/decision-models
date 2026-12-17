@@ -1,0 +1,25 @@
+{
+  "id": "holiday",
+  "title": "Holiday Playground",
+  "description": "Four winter mini demos: remix leftovers, pack a carry-on from photos, pick a game night everyone enjoys, and balance a potluck.",
+  "href": "/demos/holiday",
+  "category": "Seasonal demos",
+  "releaseStage": "Preview",
+  "capabilities": ["foundry-md1", "multimodal"],
+  "source": "playgrounds/holiday",
+  "frontend": "playgrounds/holiday/frontend/page.tsx",
+  "backend": "playgrounds/holiday/backend/router.py",
+  "tests": [
+    "playgrounds/holiday/backend/test_router.py",
+    "playgrounds/holiday/leftover_remix/test_routes.py",
+    "playgrounds/holiday/leftover_remix/policy.test.ts",
+    "playgrounds/holiday/carry_on/test_routes.py",
+    "playgrounds/holiday/carry_on/policy.test.ts",
+    "playgrounds/holiday/cozy_night/test_routes.py",
+    "playgrounds/holiday/cozy_night/policy.test.ts",
+    "playgrounds/holiday/cozy_night/cozy-night.test.tsx",
+    "playgrounds/holiday/potluck/test_routes.py",
+    "playgrounds/holiday/potluck/policy.test.ts",
+    "playgrounds/holiday/potluck/potluck.test.tsx"
+  ]
+}
