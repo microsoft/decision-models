@@ -1,0 +1,72 @@
+name: CodeQL
+
+# Advanced setup, replacing CodeQL default setup, so one known false positive can be filtered out before upload:
+# js/insecure-randomness in the prebuilt Software Factory showcase bundles (apps/web/public/tdd/**), where
+# Three.js's generateUUID() uses Math.random() for 3D object IDs, not for anything security-related.
+# Every other rule still runs on every file, including those bundles.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, javascript-typescript, python]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: /language:${{ matrix.language }}
+          upload: never
+          output: sarif-results
+
+      - name: Drop the showcase-bundle false positive
+        run: |
+          python3 - <<'EOF'
+          import glob, json
+
+          RULE = "js/insecure-randomness"
+          PREFIX = "apps/web/public/tdd/"
+
+          def in_showcase(result):
+              return any(
+                  loc.get("physicalLocation", {}).get("artifactLocation", {}).get("uri", "").startswith(PREFIX)
+                  for loc in result.get("locations", [])
+              )
+
+          for path in glob.glob("sarif-results/*.sarif"):
+              sarif = json.load(open(path))
+              dropped = 0
+              for run in sarif.get("runs", []):
+                  kept = [r for r in run.get("results", []) if not (r.get("ruleId") == RULE and in_showcase(r))]
+                  dropped += len(run.get("results", [])) - len(kept)
+                  run["results"] = kept
+              json.dump(sarif, open(path, "w"))
+              print(f"{path}: dropped {dropped} {RULE} result(s) under {PREFIX}")
+          EOF
+
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: sarif-results
+          category: /language:${{ matrix.language }}
