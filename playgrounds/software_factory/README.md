@@ -1,7 +1,7 @@
 # Software Factory
 
 Compare apps built from the same plan with **TDD without MD1** (code tests and
-agent checks) and **Decision-Driven Development** (code tests and calibrated
+agent checks) and **Test-Driven Development** (code tests and calibrated
 MD1 checks). Open `/demos/software-factory` after starting the repository with
 `make dev`.
 
@@ -20,7 +20,7 @@ output or a general performance guarantee.
 - [frontend/tdd-compare.tsx](frontend/tdd-compare.tsx): interactive comparison.
 - [frontend/app-frame.tsx](frontend/app-frame.tsx): opaque-origin app sandbox.
 - [frontend/data.json](frontend/data.json): published comparisons and provenance.
-- [Decision-Driven Development skill](../../.github/skills/tdd-md1/SKILL.md) and
+- [Test-Driven Development skill](../../.github/skills/tdd-md1/SKILL.md) and
   its complete [TypeScript kit](../../.github/skills/tdd-md1/kit/).
 
 This is a **frontend-only static showcase**: no Python route, Foundry call,

@@ -1,0 +1,120 @@
+{
+  "scenarios": [
+    {
+      "id": "dessert-avalanche",
+      "title": "Six desserts, zero mains",
+      "people": 12,
+      "guests": [
+        {
+          "id": "linda",
+          "name": "Aunt Linda",
+          "text": "pecan pie"
+        },
+        {
+          "id": "marco",
+          "name": "Marco",
+          "text": "tiramisu"
+        },
+        {
+          "id": "jess",
+          "name": "Jess",
+          "text": "a big tray of brownies"
+        },
+        {
+          "id": "tom",
+          "name": "Tom",
+          "text": "Christmas cookies, like 4 dozen"
+        },
+        {
+          "id": "grandma",
+          "name": "Grandma",
+          "text": "her famous fruitcake"
+        },
+        {
+          "id": "priya",
+          "name": "Priya",
+          "text": "mango kulfi"
+        },
+        {
+          "id": "dev",
+          "name": "Dev",
+          "text": "two bags of chips"
+        },
+        {
+          "id": "sara",
+          "name": "Sara",
+          "text": "sparkling cider"
+        }
+      ]
+    },
+    {
+      "id": "balanced",
+      "title": "A balanced spread",
+      "people": 12,
+      "guests": [
+        {
+          "id": "linda",
+          "name": "Aunt Linda",
+          "text": "honey glazed ham"
+        },
+        {
+          "id": "marco",
+          "name": "Marco",
+          "text": "mushroom wellington"
+        },
+        {
+          "id": "jess",
+          "name": "Jess",
+          "text": "grandma's green bean thing"
+        },
+        {
+          "id": "tom",
+          "name": "Tom",
+          "text": "garlic mashed potatoes"
+        },
+        {
+          "id": "grandma",
+          "name": "Grandma",
+          "text": "kale salad w/ cranberries"
+        },
+        {
+          "id": "priya",
+          "name": "Priya",
+          "text": "pumpkin pie"
+        },
+        {
+          "id": "dev",
+          "name": "Dev",
+          "text": "spinach artichoke dip"
+        },
+        {
+          "id": "sara",
+          "name": "Sara",
+          "text": "mulled wine"
+        },
+        {
+          "id": "omar",
+          "name": "Omar",
+          "text": "a basket of dinner rolls"
+        },
+        {
+          "id": "ivy",
+          "name": "Ivy",
+          "text": "apple crumble"
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    "turkey chili",
+    "mac and cheese",
+    "roasted brussels sprouts",
+    "eggnog",
+    "cheese board",
+    "sweet potato casserole",
+    "lasagna",
+    "cranberry punch",
+    "deviled eggs",
+    "apple crumble"
+  ]
+}

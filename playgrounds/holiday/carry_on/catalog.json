@@ -1,0 +1,99 @@
+{
+  "garments": [
+    {
+      "id": "navy-suit",
+      "name": "Navy suit"
+    },
+    {
+      "id": "black-dress",
+      "name": "Little black dress"
+    },
+    {
+      "id": "white-tee",
+      "name": "White t-shirt"
+    },
+    {
+      "id": "jeans",
+      "name": "Jeans"
+    },
+    {
+      "id": "holiday-sweater",
+      "name": "Holiday sweater"
+    },
+    {
+      "id": "puffer-jacket",
+      "name": "Puffer jacket"
+    },
+    {
+      "id": "swim-trunks",
+      "name": "Swim trunks"
+    },
+    {
+      "id": "swimsuit",
+      "name": "Swimsuit"
+    },
+    {
+      "id": "linen-shorts",
+      "name": "Linen shorts"
+    },
+    {
+      "id": "sandals",
+      "name": "Sandals"
+    },
+    {
+      "id": "sun-hat",
+      "name": "Sun hat"
+    },
+    {
+      "id": "sundress",
+      "name": "Sundress"
+    },
+    {
+      "id": "hiking-boots",
+      "name": "Hiking boots"
+    },
+    {
+      "id": "dress-shoes",
+      "name": "Dress shoes"
+    },
+    {
+      "id": "sneakers",
+      "name": "Sneakers"
+    },
+    {
+      "id": "scarf-gloves",
+      "name": "Scarf and gloves"
+    },
+    {
+      "id": "pajamas",
+      "name": "Flannel pajamas"
+    },
+    {
+      "id": "ski-helmet",
+      "name": "Ski helmet and goggles"
+    }
+  ],
+  "trips": [
+    {
+      "id": "ski",
+      "title": "Ski weekend",
+      "emoji": "⛷️",
+      "purpose": "Ski weekend in Whistler: cold and snowy, skiing all day, cozy cabin evenings.",
+      "nights": 3
+    },
+    {
+      "id": "beach-wedding",
+      "title": "Beach wedding",
+      "emoji": "🏝️",
+      "purpose": "Beach wedding in Cancún: dressy ceremony on the sand, pool and beach days.",
+      "nights": 4
+    },
+    {
+      "id": "conference",
+      "title": "Work conference",
+      "emoji": "💼",
+      "purpose": "Work conference in Chicago in December, plus a formal client dinner.",
+      "nights": 3
+    }
+  ]
+}

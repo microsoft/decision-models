@@ -4,7 +4,7 @@ Skills are reusable instructions for coding agents, published in
 `.github/skills/<name>/SKILL.md` and listed in the site's Agent skills section.
 They are source files, not a hosted agent service or executable plugin system.
 
-[Decision-Driven Development](../.github/skills/tdd-md1/SKILL.md) is a complete
+[Test-Driven Development](../.github/skills/tdd-md1/SKILL.md) is a complete
 example with supporting TypeScript/Playwright code. Copy its `kit/` as well as
 `SKILL.md`; configure the kit's `MD1_*` environment separately from the site's
 Foundry settings. [Software Factory](../playgrounds/software_factory/README.md)

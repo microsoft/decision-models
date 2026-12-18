@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Database, FlaskConical, GitPullRequest, Images, ListFilter, MonitorUp, ScanSearch, ShieldCheck, SlidersHorizontal } from "lucide-react";
+import { Database, FlaskConical, GitPullRequest, Images, ListFilter, MonitorUp, ScanSearch, ShieldCheck, SlidersHorizontal, Snowflake } from "lucide-react";
 import queryRouter from "../../../../playgrounds/query_router/playground.json";
 import ticketRouter from "../../../../playgrounds/ticket_router/playground.json";
 import firewall from "../../../../playgrounds/firewall/playground.json";
@@ -9,6 +9,7 @@ import sqlSearch from "../../../../playgrounds/sql_search/playground.json";
 import computerUse from "../../../../playgrounds/computer_use/playground.json";
 import multimodal from "../../../../playgrounds/image_classifier/playground.json";
 import softwareFactory from "../../../../playgrounds/software_factory/playground.json";
+import holiday from "../../../../playgrounds/holiday/playground.json";
 
 const manifestSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
@@ -34,6 +35,7 @@ export const demos = [
   { ...manifestSchema.parse(computerUse), icon: MonitorUp },
   { ...manifestSchema.parse(multimodal), icon: Images },
   { ...manifestSchema.parse(softwareFactory), icon: FlaskConical },
+  { ...manifestSchema.parse(holiday), icon: Snowflake },
 ];
 export const publicRepository = "https://github.com/microsoft/decision-models";
 export const quickstartUrl = `${publicRepository}#local-playgrounds`;

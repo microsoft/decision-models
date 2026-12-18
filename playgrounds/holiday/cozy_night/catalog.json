@@ -1,0 +1,204 @@
+{
+  "activities": [
+    {
+      "id": "charades",
+      "name": "Charades",
+      "emoji": "🎭",
+      "kind": "game",
+      "minutes": 45,
+      "minPlayers": 4,
+      "maxPlayers": 12,
+      "description": "Act out movie and song titles in teams. Loud, silly, and physical."
+    },
+    {
+      "id": "jigsaw",
+      "name": "1000-piece jigsaw",
+      "emoji": "🧩",
+      "kind": "puzzle",
+      "minutes": 150,
+      "minPlayers": 1,
+      "maxPlayers": 6,
+      "description": "A winter-village jigsaw by the fire. Quiet and collaborative."
+    },
+    {
+      "id": "cookies",
+      "name": "Cookie decorating",
+      "emoji": "🍪",
+      "kind": "cooking",
+      "minutes": 90,
+      "minPlayers": 2,
+      "maxPlayers": 8,
+      "description": "Bake sugar cookies, then pipe icing and sprinkles and eat the results."
+    },
+    {
+      "id": "codenames",
+      "name": "Codenames",
+      "emoji": "🕵️",
+      "kind": "game",
+      "minutes": 30,
+      "minPlayers": 4,
+      "maxPlayers": 8,
+      "description": "Team word-association game: give one-word clues to find your agents."
+    },
+    {
+      "id": "gingerbread",
+      "name": "Gingerbread house",
+      "emoji": "🏠",
+      "kind": "craft",
+      "minutes": 120,
+      "minPlayers": 2,
+      "maxPlayers": 6,
+      "description": "Build and decorate a gingerbread house with candy."
+    },
+    {
+      "id": "crossword",
+      "name": "Holiday crossword",
+      "emoji": "📰",
+      "kind": "puzzle",
+      "minutes": 30,
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "description": "Solve a giant holiday crossword together over cocoa."
+    },
+    {
+      "id": "cocoa-bar",
+      "name": "Hot cocoa bar",
+      "emoji": "☕",
+      "kind": "cooking",
+      "minutes": 30,
+      "minPlayers": 2,
+      "maxPlayers": 12,
+      "description": "Make hot chocolate from scratch with a marshmallow and toppings bar."
+    },
+    {
+      "id": "kart",
+      "name": "Kart racing tournament",
+      "emoji": "🏎️",
+      "kind": "game",
+      "minutes": 60,
+      "minPlayers": 2,
+      "maxPlayers": 4,
+      "description": "Couch video-game racing bracket with a trophy for the winner."
+    },
+    {
+      "id": "monopoly",
+      "name": "Monopoly marathon",
+      "emoji": "🎩",
+      "kind": "game",
+      "minutes": 180,
+      "minPlayers": 2,
+      "maxPlayers": 6,
+      "description": "The classic, long property-trading board game."
+    },
+    {
+      "id": "uno",
+      "name": "Uno",
+      "emoji": "🃏",
+      "kind": "game",
+      "minutes": 20,
+      "minPlayers": 2,
+      "maxPlayers": 10,
+      "description": "Fast, colourful card game with plenty of trash talk."
+    },
+    {
+      "id": "escape-box",
+      "name": "Escape room in a box",
+      "emoji": "🔐",
+      "kind": "puzzle",
+      "minutes": 75,
+      "minPlayers": 2,
+      "maxPlayers": 6,
+      "description": "Crack codes and riddles together to escape before the timer ends."
+    },
+    {
+      "id": "karaoke",
+      "name": "Holiday karaoke",
+      "emoji": "🎤",
+      "kind": "game",
+      "minutes": 60,
+      "minPlayers": 2,
+      "maxPlayers": 12,
+      "description": "Belt out holiday classics; scored by the crowd."
+    },
+    {
+      "id": "dumplings",
+      "name": "Dumpling folding",
+      "emoji": "🥟",
+      "kind": "cooking",
+      "minutes": 90,
+      "minPlayers": 2,
+      "maxPlayers": 8,
+      "description": "Fold dumplings from scratch together, then steam and eat them."
+    },
+    {
+      "id": "snowflakes",
+      "name": "Paper snowflakes",
+      "emoji": "❄️",
+      "kind": "craft",
+      "minutes": 30,
+      "minPlayers": 1,
+      "maxPlayers": 12,
+      "description": "Cut paper snowflakes and string them into window garlands."
+    },
+    {
+      "id": "pictionary",
+      "name": "Pictionary",
+      "emoji": "🖍️",
+      "kind": "game",
+      "minutes": 40,
+      "minPlayers": 3,
+      "maxPlayers": 12,
+      "description": "Draw-and-guess team game on a whiteboard against the clock."
+    },
+    {
+      "id": "fondue",
+      "name": "Fondue night",
+      "emoji": "🫕",
+      "kind": "cooking",
+      "minutes": 60,
+      "minPlayers": 2,
+      "maxPlayers": 8,
+      "description": "Cheese fondue, then chocolate fondue with fruit to dip."
+    }
+  ],
+  "participants": [
+    {
+      "id": "maya",
+      "name": "Maya",
+      "emoji": "🦊",
+      "likes": "Competitive and loud. Party games, trash talk, anything with teams."
+    },
+    {
+      "id": "leo",
+      "name": "Leo",
+      "emoji": "🦉",
+      "likes": "Introvert. Quiet puzzles and word games; hates being put on the spot."
+    },
+    {
+      "id": "sam",
+      "name": "Sam",
+      "emoji": "🐻",
+      "likes": "Here for the snacks. Loves cooking and anything you can eat at the end."
+    },
+    {
+      "id": "priya",
+      "name": "Priya",
+      "emoji": "🐧",
+      "likes": "Creative and crafty; likes making something pretty to take home."
+    }
+  ],
+  "extraParticipants": [
+    {
+      "id": "grandpa",
+      "name": "Grandpa Joe",
+      "emoji": "🦌",
+      "likes": "Classic board and card games. No video games and nothing too loud."
+    },
+    {
+      "id": "kai",
+      "name": "Kai",
+      "emoji": "🐙",
+      "likes": "Gamer kid, 12. Video games and fast games; short attention span."
+    }
+  ]
+}

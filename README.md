@@ -47,6 +47,8 @@ links to the interactive workspace and its source code:
 - [Multimodal](playgrounds/image_classifier/), including Food Profiler
 - [Software Factory](playgrounds/software_factory/): three apps built in two
   lanes, with runnable sandboxed builds and recorded test evidence
+- [Holiday Playground](playgrounds/holiday/): four winter mini demos (Leftover
+  Remix, Carry-on Only, Cozy Night Picker, Potluck Visualizer), each in its own folder
 
 Each linked folder contains its actual `frontend/` and, where needed, `backend/` implementation,
 domain tests, guide, and manifest. Shared UI and Foundry infrastructure stay in
@@ -94,7 +96,7 @@ The Community Resources site also includes reusable workflows for coding agents:
   questions and policy against expected application outcomes.
 - [Add playground](.github/skills/add-playground/SKILL.md): build with the shared
   application layout, visual style, and Foundry adapter.
-- [Decision-Driven Development](.github/skills/tdd-md1/SKILL.md): turn a plan
+- [Test-Driven Development](.github/skills/tdd-md1/SKILL.md): turn a plan
   into calibrated tests for code, visuals, meaning, and user journeys, with a
   portable TypeScript/Playwright kit. Its live checks require your own Foundry
   configuration and approval for billable calls.

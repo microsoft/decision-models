@@ -17,7 +17,7 @@ export function TddHub({ subdemos, skill }: { subdemos: SubdemoData[]; skill: st
           <h1 id="tdd-title">Plans in. Tested apps out.</h1>
           <p>Coding agents turn the same plan into an app twice, once with each way of testing.</p>
           <div className="tdd-define" role="note" aria-label="Definition">
-            <span className="tdd-define-term">Decision-Driven Development</span>
+            <span className="tdd-define-term">Test-Driven Development</span>
             <span className="tdd-define-pron">noun</span>
             <p>Test-driven development that also tests what code can&apos;t, like how a screen looks or reads, using fast, consistent MD1 decisions.</p>
             <dl className="tdd-define-compare" aria-label="How each kind of check compares">
@@ -43,7 +43,7 @@ export function TddHub({ subdemos, skill }: { subdemos: SubdemoData[]; skill: st
               <article key={s.slug} className="tdd-card">
                 <Link href={`/demos/software-factory/${s.slug}`} className="tdd-card-link">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {preview ? <img src={preview.src} alt={`${s.title}, built with Decision-Driven Development`} /> : <span className="tdd-card-placeholder"><Gauge size={28} aria-hidden="true" /></span>}
+                  {preview ? <img src={preview.src} alt={`${s.title}, built with Test-Driven Development`} /> : <span className="tdd-card-placeholder"><Gauge size={28} aria-hidden="true" /></span>}
                   <span className="tdd-kicker">{s.kind}</span>
                   <h3>{s.title} <ArrowRight size={16} aria-hidden="true" /></h3>
                   <p>{s.tagline}</p>
@@ -58,7 +58,7 @@ export function TddHub({ subdemos, skill }: { subdemos: SubdemoData[]; skill: st
       <section className="tdd-factory" aria-labelledby="factory-title">
         <div className="tdd-section-bar">
           <h2 id="factory-title" className="tdd-section-title">Inside the factory</h2>
-          <span className="tdd-hint">The Decision-Driven Development skill drives phase 1; phase 2 climbs against what it wrote.</span>
+          <span className="tdd-hint">The Test-Driven Development skill drives phase 1; phase 2 climbs against what it wrote.</span>
         </div>
         <FactoryDiagram />
       </section>
@@ -67,7 +67,7 @@ export function TddHub({ subdemos, skill }: { subdemos: SubdemoData[]; skill: st
         <h2 id="method-title" className="tdd-section-title">Methodology</h2>
         <ol>
           <li><b><FileText size={14} aria-hidden="true" /> Same plan</b><span>One free-form plan per app, given to both factories unchanged.</span></li>
-          <li><b><Code2 size={14} aria-hidden="true" /> Real skills</b><span>Each factory&apos;s tests are written by its own skill, never hand-written: code tests plus agent journeys, or Decision-Driven Development.</span></li>
+          <li><b><Code2 size={14} aria-hidden="true" /> Real skills</b><span>Each factory&apos;s tests are written by its own skill, never hand-written: code tests plus agent journeys, or Test-Driven Development.</span></li>
           <li><b><Lock size={14} aria-hidden="true" /> Frozen tests</b><span>Tests are hashed and read-only before the build starts. Any change invalidates the run.</span></li>
           <li><b><Bot size={14} aria-hidden="true" /> Fresh builder</b><span>A new agent session builds each app; both builds start at the same moment, on the same machine.</span></li>
           <li><b><ClipboardCheck size={14} aria-hidden="true" /> Independent review</b><span>A hidden acceptance suite neither factory saw, and blind Claude Opus 5.5 judges in both orders.</span></li>
