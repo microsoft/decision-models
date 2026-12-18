@@ -64,8 +64,7 @@ correctly.
 
 ### Evaluation methods
 
-We used automated tests (linting, type checks, unit and domain tests, and a production build), run on every change
-in GitHub Actions. The tests run offline and do not call the model.
+We used automated tests (linting, type checks, unit tests) via CICD for all changes to the repo. The UI and Foundry integration is tested manually. The tests run offline and do not call the model.
 
 We did not compare decision-models against baseline methods or benchmarks. The demos use small sample inputs, and
 any scores they show are illustrative, not measured accuracy.
